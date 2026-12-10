@@ -465,4 +465,7 @@
 
   /* دخول مباشر لتسجيل المدرب: card.html?new=1 */
   if (/[?&]new=1(?:&|$)/.test(location.search)) showForm("new");
+
+  /* دخول مباشر لتعديل بطاقة المدرب: card.html?edit=1 */
+  if (/[?&]edit=1(?:&|$)/.test(location.search)) { modeBox.hidden = true; lkBox.hidden = false; }
 })();
