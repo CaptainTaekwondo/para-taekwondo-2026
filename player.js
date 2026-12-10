@@ -68,7 +68,7 @@
       guardian: "اسم ولي الأمر", guardianHint: "مطلوب إذا كان عمر اللاعب أقل من 18 سنة.",
       email: "البريد الإلكتروني (إجباري)", emailHint: "يمكن استخدام نفس البريد لتسجيل أكثر من لاعب (مثل الإخوة).", eEmail: "أدخل بريدًا إلكترونيًا صحيحًا.",
       vLbl: "كود تأكيد البريد (6 أرقام)", vSend: "أرسل الكود", vResend: "إعادة الإرسال", vHint: "اضغط «أرسل الكود» وسيصلك كود على بريدك (تفقّد البريد المزعج أيضًا).", vSame: "أعدنا إرسال نفس الكود إلى بريدك، فأي رسالة منهم تنفع. أدخله هنا (صالح 10 دقائق).", vSent: "تم إرسال الكود إلى بريدك. أدخله هنا (صالح 10 دقائق).", vReq: "أدخل كود التأكيد المرسل إلى بريدك.", vBad: "الكود غير صحيح.", vExp: "انتهت صلاحية الكود. اطلب كودًا جديدًا.", vWait: "انتظر دقيقة قبل طلب كود جديد.", vQuota: "تعذّر الإرسال حاليًا بسبب كثرة الطلبات. حاول لاحقًا.", vMail: "تعذّر إرسال الكود لهذا البريد. تأكد من صحته.",
-      phone: "رقم الهاتف (إجباري، مع رمز الدولة)", ePhone: "اختر رمز الدولة وأدخل رقم هاتف صحيحًا.", mineAdd: "إضافة لاعبين", mineDel: "إزالة", mineDelQ: "هل تريد إزالة اللاعب «{name}» من البطولة؟", mineB: "لاعبيني", mineBH: "للمدربين: اعرض لاعبيك وعدّلهم أو أزلهم أو أضف لاعبين جددًا بكود بطاقتك.", mineT: "لاعبيني", mineHint: "أدخل آخر 4 أرقام من كود بطاقة المدرب مع الهاتف والبريد المسجلين في البطاقة. تظهر هنا اللاعبون الذين سجلتهم بنفس البريد وكود البطاقة.", mineCode: "كود بطاقة المدرب (آخر 4 أرقام فقط)", mineShow: "عرض لاعبيني", mineReq: "أدخل آخر 4 أرقام من الكود والهاتف والبريد.", mineNF: "لا توجد بطاقة مدرب بهذه البيانات. تأكد من الكود والهاتف والبريد.", mineWait: "محاولات كثيرة. حاول مرة أخرى بعد 15 دقيقة.", mineNone: "لا يوجد لاعبون مسجلون بهذا البريد وكود البطاقة.", mineCount: "عدد اللاعبين: {n}", mineEdit: "تعديل", mineDl: "تحميل البطاقة", mineNoCard: "البطاقة غير محفوظة بعد", coachSaved: "تم ملء بياناتك المحفوظة على هذا الجهاز.", coachForget: "مسح البيانات المحفوظة", remember: "احفظ بياناتي على هذا الجهاز لتسهيل التسجيل في المرة القادمة", saveNext: "حفظ مؤقت وإضافة اللاعب التالي", saveNote: "هذا الحفظ داخل الصفحة فقط، ولا يُسجَّل اللاعبون إلا بعد الضغط على زر الحفظ النهائي في أسفل الصفحة.", editP: "تعديل", pNoName: "لاعب بدون اسم", addClub: "أضف ناديًا آخر", addClubHint: "إذا كنت تدرّب في أكثر من نادٍ أضفها هنا، ثم اختر النادي الذي تشارك باسمه أنت وكل لاعب.", clubPick: "نادي اللاعب", clubPickSelf: "النادي الذي تشارك باسمه", clubPickPh: "اختر النادي", eClubPick: "اختر النادي من القائمة.", dialPick: "رمز الدولة", dialHint: "الرمز يتحدد حسب الدولة، ولو رقمك من دولة أخرى غيّره من القائمة.",
+      phone: "رقم الهاتف (إجباري، مع رمز الدولة)", ePhone: "اختر رمز الدولة وأدخل رقم هاتف صحيحًا.", mineAdd: "إضافة لاعبين", mineDel: "إزالة", mineDelQ: "هل تريد إزالة اللاعب «{name}» من البطولة؟", mineB: "لاعبيني", mineBH: "للمدربين: اعرض لاعبيك وعدّلهم أو أزلهم أو أضف لاعبين جددًا بكود بطاقتك.", mineT: "لاعبيني", mineHint: "ادخل بكود بطاقة المدرب أو هاتفك أو بريدك مع كلمة المرور. تظهر هنا اللاعبون الذين سجلتهم.", mineCode: "كود بطاقة المدرب (آخر 4 أرقام فقط)", mineShow: "عرض لاعبيني", mineReq: "أدخل آخر 4 أرقام من الكود والهاتف والبريد.", mineNF: "لا توجد بطاقة مدرب بهذه البيانات. تأكد من الكود والهاتف والبريد.", mineWait: "محاولات كثيرة. حاول مرة أخرى بعد 15 دقيقة.", mineNone: "لا يوجد لاعبون مسجلون بهذا البريد وكود البطاقة.", mineCount: "عدد اللاعبين: {n}", mineEdit: "تعديل", mineDl: "تحميل البطاقة", mineNoCard: "البطاقة غير محفوظة بعد", coachSaved: "تم ملء بياناتك المحفوظة على هذا الجهاز.", coachForget: "مسح البيانات المحفوظة", remember: "احفظ بياناتي على هذا الجهاز لتسهيل التسجيل في المرة القادمة", saveNext: "حفظ مؤقت وإضافة اللاعب التالي", saveNote: "هذا الحفظ داخل الصفحة فقط، ولا يُسجَّل اللاعبون إلا بعد الضغط على زر الحفظ النهائي في أسفل الصفحة.", editP: "تعديل", pNoName: "لاعب بدون اسم", addClub: "أضف ناديًا آخر", addClubHint: "إذا كنت تدرّب في أكثر من نادٍ أضفها هنا، ثم اختر النادي الذي تشارك باسمه أنت وكل لاعب.", clubPick: "نادي اللاعب", clubPickSelf: "النادي الذي تشارك باسمه", clubPickPh: "اختر النادي", eClubPick: "اختر النادي من القائمة.", dialPick: "رمز الدولة", dialHint: "الرمز يتحدد حسب الدولة، ولو رقمك من دولة أخرى غيّره من القائمة.",
       photo: "اختر صورة واضحة للاعب", photoC: "اختر صورة شخصية واضحة", photoHint: "صورة بوجه واضح وخلفية بسيطة. اسحب الصورة داخل الإطار بإصبعك أو بالماوس لضبطها، وكبّرها بإصبعين أو بعجلة الماوس.", zoom: "تكبير الصورة",
       consent: "أقرّ بصحة البيانات، وبأنني اللاعب أو ولي أمره، وأوافق على استخدام صورة اللاعب وبياناته لإصدار بطاقة البطل وفي تنظيم البطولة.",
       consentC: "أقرّ بصحة بياناتي وبيانات لاعبيّ، وأوافق على استخدام صورتي وبياناتي لإصدار بطاقة البطل وفي تنظيم البطولة، وأقرّ بأنني حصلت على موافقة لاعبيّ أو أولياء أمورهم على تسجيلهم واستخدام صورهم وبياناتهم.",
@@ -81,14 +81,24 @@
       gPlayers: "لاعبوك", playersHint: "أضف بيانات كل لاعب تدرّبه، ويحصل كل لاعب على كوده وبطاقته عند الحفظ. الدولة والنادي والبريد والهاتف تؤخذ من بياناتك.", addP: "إضافة لاعبين", remove: "حذف", showCard: "عرض البطاقة", playerN: "لاعب {n}", tabMe: "بطاقتك", addedT: "بطاقات لاعبيك", doneCoachT: "تم تسجيلك وتسجيل لاعبيك", savedOf: "تم حفظ {a} من {b} لاعبين.",
       driveOk: "تم حفظ نسخة من البطاقة لدى الإدارة.", driveWait: "جاري حفظ نسخة من البطاقة…", driveFail: "تعذّر حفظ نسخة البطاقة تلقائيًا، لكن البيانات سُجّلت.",
       vrHint: "اختر: هل أنت لاعب أم مدرب؟", vrPlayer: "🥋 لاعب", vrPlayerH: "ادخل بكودك وأرسل رابط فيديوك.", vrCoach: "🧑‍🏫 مدرب", vrCoachH: "ادخل بكود بطاقتك واختر لاعبيك واحدًا واحدًا.",
-      vcHint: "أدخل آخر 4 أرقام من كود بطاقة المدرب مع الهاتف والبريد المسجلين. تظهر لك أكواد لاعبيك لتضيف رابط فيديو كل لاعب.", vcBtn: "عرض لاعبيّ", vcPick: "اضغط على كود اللاعب لإضافة رابط فيديوه.",
+      vcHint: "ادخل بكود بطاقة المدرب أو هاتفك أو بريدك مع كلمة المرور. تظهر لك أكواد لاعبيك لتضيف رابط فيديو كل لاعب.", vcBtn: "عرض لاعبيّ", vcPick: "اضغط على كود اللاعب لإضافة رابط فيديوه.",
       vcCount: "تم حفظ فيديو {a} من {b} لاعب", vcEmpty: "لا يوجد لاعبون مسجلون بكود بطاقتك.", vcHas: "✓ تم الحفظ (اضغط للتعديل)", vcNone: "بدون فيديو بعد", vcSavedN: "✓ تم حفظ فيديو {c}. اختر اللاعب التالي.", vcFinish: "حفظ وتأكيد", vcOut: "خروج",
       vcSumOk: "✓ تم حفظ وتأكيد فيديوهات جميع اللاعبين ({n}). يمكنك تعديل أي رابط من هنا حتى إغلاق باب إرسال الفيديوهات.", vcSumMiss: "تم حفظ {a} من {b}. لم يُضف فيديو لـ: {l}. يمكنك إضافتها حتى إغلاق باب إرسال الفيديوهات.",
       vfNoneS: "بدون فيديو", vfDoneS: "تم الحفظ", vfBackList: "رجوع للقائمة", vfEdit: "تعديل رابط الفيديو", vfEnded: "🔒 انتهى موعد إرسال الفيديوهات.",
-      vlT: "إرسال الفيديو", vlHint: "أدخل رقم الهاتف والبريد الإلكتروني المسجَّلين وكود اللاعب (آخر 4 أرقام فقط). وبعد التأكد تظهر خانة رابط الفيديو.", vlBtn: "تأكيد البيانات",
+      vlT: "إرسال الفيديو", vlHint: "ادخل بكود اللاعب أو الهاتف أو البريد مع كلمة المرور. وبعد الدخول تظهر خانة رابط الفيديو.", vlBtn: "تأكيد البيانات",
       vfClosed: "🔒 لم يُفتح موعد إرسال الفيديوهات بعد. عند فتحه ادخل من نفس الزر وضع رابط الفيديو.", vfCode: "كود اللاعب", vfLink: "رابط فيديو يوتيوب", vfSave: "حفظ الفيديو", vfSaved: "✓ تم حفظ رابط الفيديو.", vfNeed: "ضع رابط فيديو يوتيوب سليمًا وانتظر ظهور علامة ✓ قبل الحفظ.", vfOther: "لاعب آخر",
-      lkT: "تعديل بطاقة لاعب", lkHint: "أدخل رقم الهاتف والبريد الإلكتروني المسجَّلين وكود اللاعب الظاهر على بطاقته. وبعد التأكد من البيانات تُفتح صفحة تعديلها.", lkPhone: "رقم الهاتف المسجَّل", lkEmail: "البريد الإلكتروني", lkCode: "كود اللاعب (آخر 4 أرقام فقط)", lkBtn: "عرض البيانات", lkBack: "رجوع",
+      lkT: "تعديل بطاقة لاعب", lkHint: "ادخل بكود اللاعب أو الهاتف أو البريد مع كلمة المرور. وبعد الدخول تُفتح صفحة تعديل البطاقة.", lkPhone: "رقم الهاتف المسجَّل", lkEmail: "البريد الإلكتروني", lkCode: "كود اللاعب (آخر 4 أرقام فقط)", lkBtn: "عرض البيانات", lkBack: "رجوع",
       eNotFound: "لم نجد تسجيلًا بهذه البيانات. تأكد من كتابتها كما سجّلت.", eLk: "أدخل رقم الهاتف والبريد الإلكتروني والكود.", editBadge: "وضع التعديل: عدّل ما تريد ثم احفظ لإصدار البطاقة من جديد.",
+      au_id: "الكود أو رقم الهاتف أو البريد أو الاسم", au_pass: "كلمة المرور", au_go: "دخول", au_first: "نسيت كلمة المرور؟",
+      au_firstHint: "نرسل كود تأكيد من 6 أرقام إلى البريد المسجَّل، ثم تختار كلمة مرور جديدة.",
+      au_cardL: "أول دخول ومعاك كود البطاقة بس؟", au_cardBack: "رجوع للدخول بكلمة المرور", au_cardEmail: "الإيميل اللي سجّلت بيه", au_cardHint: "اكتب الإيميل اللي سجّلت بيه في الخانة الأولى فوق، واختار نوع البطاقة، واكتب آخر 4 أرقام من كودها.", au_c4: "آخر 4 أرقام", au_cardGo: "متابعة", au_tPara: "بارا", au_tSup: "داعم", aeCard: "اكتب الإيميل اللي سجّلت بيه فوق، و4 أرقام من كود البطاقة.", aeCardBad: "الإيميل ونوع البطاقة وآخر 4 أرقام مش مطابقين لبطاقة مسجّلة من غير كلمة مرور. راجعهم، ولو عندك كلمة مرور ادخل بيها.", au_fpHint: "أهلًا! اختار كلمة مرور لحسابك واكتبها مرتين. بعد كده تدخل بالبريد أو الهاتف + كلمة المرور.",
+      pLbl: "كلمة المرور (6 أحرف على الأقل)", p2Lbl: "أعد كتابة كلمة المرور", pHint: "هتدخل بيها المرات الجاية مع بريدك أو رقم هاتفك.",
+      aeExists: "يوجد حساب بهذا البريد أو الهاتف بالفعل. ادخل بكلمة المرور.", aeCardHasPass: "الحساب ده عليه كلمة مرور بالفعل (عملتها قبل كده). ادخل بيها، ولو نسيتها دوس «رجوع للدخول بكلمة المرور» واختار «نسيت كلمة المرور؟».", aeHasPass: "عندك كلمة مرور بالفعل. ادخل بيها، أو اضغط «نسيت كلمة المرور؟».", aeFpExp: "انتهت المهلة. اكتب كود بطاقتك مرة أخرى.",
+      au_send: "إرسال كود التأكيد", au_sent: "أرسلنا الكود إلى {e}", au_resend: "إعادة الإرسال ({s})", au_vcode: "كود التأكيد (من البريد)",
+      au_new: "كلمة المرور الجديدة (6 أحرف على الأقل)", au_new2: "أعد كتابة كلمة المرور", au_save: "حفظ والدخول",      aeNeed: "اكتب بيانات الدخول وكلمة المرور.", aeNoPass: "لم تُنشئ كلمة مرور بعد. اضغط «أول دخول ومعاك كود البطاقة بس؟» تحت.", aeBad: "كلمة المرور غير صحيحة.",
+      aeAmb: "أكثر من حساب بهذه البيانات. ادخل بالكود بدلًا منها.", aeWait: "محاولات كثيرة. انتظر 15 دقيقة ثم حاول مرة أخرى.", aeWeak: "كلمة المرور يجب أن تكون من 6 إلى 64 حرفًا.",
+      aeMis: "كلمتا المرور غير متطابقتين.", aeVexp: "انتهت صلاحية الكود. اطلب كودًا جديدًا.", aeVbad: "كود التأكيد غير صحيح.", aeSess: "انتهت الجلسة. سجّل الدخول بكلمة المرور تاني.",
+      aeTypeC: "هذا الحساب ليس حساب مدرب. ادخل بكود بطاقة المدرب.", aeTypeP: "هذا الحساب ليس حساب لاعب. ادخل بكود اللاعب.",
       eName: "اكتب الاسم الكامل (حرفان على الأقل).", eNameAr: "اكتب الاسم بالحروف العربية.", eNameEn: "اكتب الاسم بالحروف الإنجليزية.",
       eReq: "هذا الحقل مطلوب.", eBirth: "أدخل تاريخ ميلاد صحيحًا.", eCoach: "اكتب 4 أرقام فقط.", eGuardian: "اكتب اسم ولي الأمر لأن عمر اللاعب أقل من 18 سنة.",
       ePhoto: "أضف صورة اللاعب.", eConsent: "يلزم الإقرار للمتابعة.", eDup: "هذا اللاعب مسجّل مسبقًا بالكود {code}. استخدم «تعديل بطاقة لاعب».",
@@ -130,7 +140,7 @@
       guardian: "Guardian's name", guardianHint: "Required if the player is under 18.",
       email: "Email (required)", emailHint: "The same email can register more than one player (e.g. siblings).", eEmail: "Enter a valid email address.",
       vLbl: "Email verification code (6 digits)", vSend: "Send code", vResend: "Resend", vHint: "Press “Send code” and we will email you a code (check spam too).", vSame: "We resent the same code to your email, so any of the messages works. Enter it here (valid 10 minutes).", vSent: "Code sent to your email. Enter it here (valid 10 minutes).", vReq: "Enter the verification code sent to your email.", vBad: "Incorrect code.", vExp: "The code has expired. Request a new one.", vWait: "Please wait a minute before requesting another code.", vQuota: "Sending is temporarily unavailable. Try again later.", vMail: "Could not send a code to this email. Check that it is correct.",
-      phone: "Phone number (required, with country code)", ePhone: "Choose the country code and enter a valid phone number.", mineAdd: "Add players", mineDel: "Remove", mineDelQ: "Remove the player \"{name}\" from the championship?", mineB: "My players", mineBH: "For coaches: view, edit or remove your players, or add new ones with your card code.", mineT: "My players", mineHint: "Enter the last 4 digits of your coach card code with the phone and email registered on the card. The players you registered with the same email and card code appear here.", mineCode: "Coach card code (last 4 digits only)", mineShow: "Show my players", mineReq: "Enter the last 4 digits of the code, the phone and the email.", mineNF: "No coach card matches these details. Check the code, phone and email.", mineWait: "Too many attempts. Try again in 15 minutes.", mineNone: "No players are registered with this email and card code.", mineCount: "Players: {n}", mineEdit: "Edit", mineDl: "Download card", mineNoCard: "Card not saved yet", coachSaved: "Your saved details on this device were filled in.", coachForget: "Delete saved details", remember: "Save my details on this device to make the next registration easier", saveNext: "Save for now and add the next player", saveNote: "This keeps the player on this page only. Players are registered only after you press the final save button at the bottom of the page.", editP: "Edit", pNoName: "Unnamed player", addClub: "Add another club", addClubHint: "If you coach at more than one club, add them here, then choose the club you and each player will compete for.", clubPick: "Player's club", clubPickSelf: "The club you compete for", clubPickPh: "Choose the club", eClubPick: "Choose a club from the list.", dialPick: "Country code", dialHint: "The code follows your country. If your number is from another country, change it in the list.",
+      phone: "Phone number (required, with country code)", ePhone: "Choose the country code and enter a valid phone number.", mineAdd: "Add players", mineDel: "Remove", mineDelQ: "Remove the player \"{name}\" from the championship?", mineB: "My players", mineBH: "For coaches: view, edit or remove your players, or add new ones with your card code.", mineT: "My players", mineHint: "Sign in with your coach card code, phone or email and your password. The players you registered appear here.", mineCode: "Coach card code (last 4 digits only)", mineShow: "Show my players", mineReq: "Enter the last 4 digits of the code, the phone and the email.", mineNF: "No coach card matches these details. Check the code, phone and email.", mineWait: "Too many attempts. Try again in 15 minutes.", mineNone: "No players are registered with this email and card code.", mineCount: "Players: {n}", mineEdit: "Edit", mineDl: "Download card", mineNoCard: "Card not saved yet", coachSaved: "Your saved details on this device were filled in.", coachForget: "Delete saved details", remember: "Save my details on this device to make the next registration easier", saveNext: "Save for now and add the next player", saveNote: "This keeps the player on this page only. Players are registered only after you press the final save button at the bottom of the page.", editP: "Edit", pNoName: "Unnamed player", addClub: "Add another club", addClubHint: "If you coach at more than one club, add them here, then choose the club you and each player will compete for.", clubPick: "Player's club", clubPickSelf: "The club you compete for", clubPickPh: "Choose the club", eClubPick: "Choose a club from the list.", dialPick: "Country code", dialHint: "The code follows your country. If your number is from another country, change it in the list.",
       photo: "Choose a clear photo of the player", photoC: "Choose a clear profile photo", photoHint: "Clear face, simple background. Drag the photo inside the frame with your finger or mouse to adjust it; pinch or scroll to zoom.", zoom: "Zoom",
       consent: "I confirm the data is correct, that I am the player or the player's guardian, and agree to the use of the player's photo and details to issue the champion card and run the championship.",
       consentC: "I confirm my details and my players' details are correct, agree to the use of my photo and details for the champion card and the championship, and confirm I have my players' or their guardians' consent to register them and use their photos and details.",
@@ -143,14 +153,24 @@
       gPlayers: "Your players", playersHint: "Add the details of each player you coach; every player gets a code and a card when you save. Country, club, email and phone are taken from your details.", addP: "Add players", remove: "Remove", showCard: "Show card", playerN: "Player {n}", tabMe: "Your card", addedT: "Your players' cards", doneCoachT: "You and your players are registered", savedOf: "{a} of {b} players saved.",
       driveOk: "A copy of the card was saved with the organisers.", driveWait: "Saving a copy of the card…", driveFail: "Could not store the card copy automatically, but the details are registered.",
       vrHint: "Are you a player or a coach?", vrPlayer: "🥋 Player", vrPlayerH: "Sign in with your code and send your video link.", vrCoach: "🧑‍🏫 Coach", vrCoachH: "Sign in with your card code and pick your players one by one.",
-      vcHint: "Enter the last 4 digits of the coach card code with the registered phone and email. Your players' codes appear so you can add each video link.", vcBtn: "Show my players", vcPick: "Tap a player code to add that player's video link.",
+      vcHint: "Sign in with your coach card code, phone or email and your password. Your players' codes appear so you can add each video link.", vcBtn: "Show my players", vcPick: "Tap a player code to add that player's video link.",
       vcCount: "Videos saved for {a} of {b} players", vcEmpty: "No players are registered under your card code.", vcHas: "✓ Saved (tap to edit)", vcNone: "No video yet", vcSavedN: "✓ Video for {c} saved. Pick the next player.", vcFinish: "Save and confirm", vcOut: "Sign out",
       vcSumOk: "✓ Videos for all players ({n}) are saved and confirmed. You can edit any link from here until video submission closes.", vcSumMiss: "Saved {a} of {b}. No video yet for: {l}. You can add them until video submission closes.",
       vfNoneS: "No video", vfDoneS: "Saved", vfBackList: "Back to the list", vfEdit: "Edit video link", vfEnded: "🔒 The video submission period has ended.",
-      vlT: "Send the video", vlHint: "Enter the registered phone number, email and the player code (last 4 digits only). Once verified, the video link field appears.", vlBtn: "Verify",
+      vlT: "Send the video", vlHint: "Sign in with the player code, phone or email and your password. Then the video link field appears.", vlBtn: "Verify",
       vfClosed: "🔒 The video submission period has not opened yet. When it opens, come back through the same button and add the link.", vfCode: "Player code", vfLink: "YouTube video link", vfSave: "Save video", vfSaved: "✓ Video link saved.", vfNeed: "Enter a valid YouTube link and wait for the ✓ before saving.", vfOther: "Another player",
-      lkT: "Edit a player card", lkHint: "Enter the registered phone number, email and the player's code shown on the card. Once verified, the edit page opens.", lkPhone: "Registered phone number", lkEmail: "Email", lkCode: "Player code (last 4 digits only)", lkBtn: "Show details", lkBack: "Back",
+      lkT: "Edit a player card", lkHint: "Sign in with the player code, phone or email and your password. Then the card edit page opens.", lkPhone: "Registered phone number", lkEmail: "Email", lkCode: "Player code (last 4 digits only)", lkBtn: "Show details", lkBack: "Back",
       eNotFound: "No registration found with these details. Check them as you registered.", eLk: "Enter the phone number, email and code.", editBadge: "Edit mode: change what you need, then save to re-issue the card.",
+      au_id: "Code, phone, email or name", au_pass: "Password", au_go: "Sign in", au_first: "Forgot your password?",
+      au_firstHint: "We send a 6-digit code to the registered email, then you choose a new password.",
+      au_cardL: "First sign-in with only your card code?", au_cardBack: "Back to password sign-in", au_cardEmail: "The email you registered with", au_cardHint: "Type the email you registered with in the first field above, choose the card type, and type the last 4 digits of its code.", au_c4: "Last 4 digits", au_cardGo: "Continue", au_tPara: "Para", au_tSup: "Supporter", aeCard: "Type your registered email above and the 4 digits of your card code.", aeCardBad: "The email, card type and last 4 digits do not match a registered card without a password. Check them, or sign in with your password if you have one.", au_fpHint: "Welcome! Choose a password for your account and type it twice. Next time sign in with your email or phone + password.",
+      pLbl: "Password (at least 6 characters)", p2Lbl: "Confirm password", pHint: "You'll sign in with it next time using your email or phone.",
+      aeExists: "An account with this email or phone already exists. Sign in with your password.", aeCardHasPass: "This account already has a password (you set it before). Sign in with it, or if you forgot it tap \"Back to password sign-in\" and choose \"Forgot your password?\".", aeHasPass: "You already have a password. Sign in with it, or tap \"Forgot your password?\".", aeFpExp: "Time ran out. Type your card code again.",
+      au_send: "Send verification code", au_sent: "Code sent to {e}", au_resend: "Resend ({s})", au_vcode: "Verification code (from email)",
+      au_new: "New password (at least 6 characters)", au_new2: "Repeat the password", au_save: "Save and sign in",      aeNeed: "Enter your sign-in details and password.", aeNoPass: "You have not set a password yet. Tap \"First sign-in with only your card code?\" below.", aeBad: "Wrong password.",
+      aeAmb: "More than one account matches. Sign in with your code instead.", aeWait: "Too many attempts. Wait 15 minutes and try again.", aeWeak: "The password must be 6 to 64 characters.",
+      aeMis: "The passwords do not match.", aeVexp: "The code has expired. Request a new one.", aeVbad: "Wrong verification code.", aeSess: "Session ended. Please sign in with your password again.",
+      aeTypeC: "This is not a coach account. Sign in with the coach card code.", aeTypeP: "This is not a player account. Sign in with the player code.",
       eName: "Enter the full name (2+ characters).", eNameAr: "Write the name in Arabic letters.", eNameEn: "Write the name in English letters.",
       eReq: "This field is required.", eBirth: "Enter a valid date of birth.", eCoach: "Enter 4 digits only.", eGuardian: "Enter the guardian's name, as the player is under 18.",
       ePhoto: "Add the player's photo.", eConsent: "Please accept to continue.", eDup: "This player is already registered with code {code}. Use “Edit a player card”.",
@@ -210,7 +230,7 @@
   const sess = { token: "", email: "" };
   let fromMine = false;   // فتح التسجيل من صفحة «لاعبيني»: المدرب يضيف لاعبين فقط
   const F = {};
-  ["nameAr", "nameEn", "countryAr", "countryEn", "clubAr", "clubEn", "birth", "belt", "para", "coach", "guardian", "email", "phone", "vcode"].forEach((k) => (F[k] = $("#f_" + k)));
+  ["nameAr", "nameEn", "countryAr", "countryEn", "clubAr", "clubEn", "birth", "belt", "para", "coach", "guardian", "email", "phone", "pass", "pass2"].forEach((k) => (F[k] = $("#f_" + k)));
   const canvas = $("#card"), ctx = canvas.getContext("2d");
   canvas.width = W; canvas.height = H;
   const INHERIT = ["countryAr", "countryEn", "clubAr", "clubEn"];
@@ -668,7 +688,7 @@
     }));
     if (F.coach.value && !/^\d{4}$/.test(F.coach.value)) bad("coach", t("eCoach")); else setErr("coach", "");
     if (!EMAIL.test(F.email.value.trim())) bad("email", t("eEmail")); else setErr("email", "");
-    if (needCode() && !/^\d{6}$/.test(F.vcode.value.trim())) bad("vcode", t("vReq")); else setErr("vcode", "");
+    if (needPass()) { const p = F.pass.value; if (p.length < 6 || p.length > 64) bad("pass", t("aeWeak")); else setErr("pass", ""); if (F.pass2.value !== p) bad("pass2", t("aeMis")); else setErr("pass2", ""); } else { setErr("pass", ""); setErr("pass2", ""); }
     if (mode !== "edit" && !phoneOk(normPhone(F.phone.value, dialSels[0]))) bad("phone", t("ePhone")); else setErr("phone", "");   // في التعديل الرقم تم التحقق منه بالفعل
     if (!$("#f_consent").checked) bad("consent", t("eConsent")); else setErr("consent", "");
     if (promoYes() && !phoneOk(normPhone($("#f_wa").value, dialSels[1]))) bad("wa", t("eWa")); else setErr("wa", "");
@@ -678,7 +698,7 @@
     return { ok, firstBad: firstBad || main };
   }
   const withPlayers = () => role === "coach" && mode !== "edit";
-  const needCode = () => !!API && mode !== "edit" && !(sess.token && F.email.value.trim().toLowerCase() === sess.email);
+  const needPass = () => !!API && mode !== "edit" && !(sess.token && F.email.value.trim().toLowerCase() === sess.email);
 
   /* ---------- الاتصال بالخادم ---------- */
   /* في التعديل: الصورة تُرسل فقط لو اتغيرت أو اتحركت أو اتكبرت، عشان الأرشيف مايتملاش بنسخ مكررة */
@@ -689,7 +709,9 @@
     const r = coverRect(sub); x.drawImage(sub.photo, (r.x - PH.x) * 2, (r.y - PH.y) * 2, r.w * 2, r.h * 2);
     return c.toDataURL("image/jpeg", 0.88);
   }
+  let SID = "";   // جلسة الدخول بالباسورد؛ لازمة لكل أكشنات بيانات اللاعبين
   async function post(body, ms = 60000) {
+    if (SID && !body.sid) body.sid = SID;
     if (DEMO) return window.PTK_DEMO(JSON.parse(JSON.stringify(body)));
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
     try { const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), signal: ctl.signal, redirect: "follow" }); return JSON.parse(await r.text()); }
@@ -697,23 +719,6 @@
   }
   const blobOf = (cv, type, q2) => new Promise((res) => cv.toBlob(res, type, q2));
   let busy = false;
-
-  (function () { // كود تأكيد البريد
-    const b = $("#btnSendCode"); let cd = 0, tm = null;
-    const msg = (k, bad) => { const m = $("#vMsg"); m.textContent = t(k); m.style.color = bad ? "#ff9aa3" : ""; };
-    const tick = () => { if (cd > 0) { b.textContent = t("vResend") + " (" + cd + ")"; b.disabled = true; cd--; tm = setTimeout(tick, 1000); } else { b.textContent = t("vResend"); b.disabled = false; } };
-    b.addEventListener("click", async () => {
-      const em = F.email.value.trim().toLowerCase();
-      if (!EMAIL.test(em)) { setErr("email", t("eEmail")); F.email.focus(); return; }
-      setErr("email", ""); b.disabled = true;
-      try {
-        const r = await post({ action: "sendcode", email: em, lang }, 30000);
-        if (r && r.ok) { msg(r.same ? "vSame" : "vSent"); cd = 60; clearTimeout(tm); tick(); F.vcode.focus(); return; }
-        const e = r && r.error; msg(e === "wait" ? "vWait" : e === "quota" ? "vQuota" : e === "mail_failed" ? "vMail" : e === "bad_email" ? "eEmail" : "eSrv", true);
-      } catch (x) { msg("eNet", true); }
-      b.disabled = false;
-    });
-  })();
 
   function collect(sub, addedBy) {
     const birth = val(sub, "birth");
@@ -727,10 +732,10 @@
       coachName: sub.kind === "block" ? F.nameAr.value.trim() + " / " + F.nameEn.value.trim() : "", video: VIDEO_OPEN ? videoVal(sub) : undefined,
       promo: promoYes() ? "yes" : "no", whatsapp: promoYes() ? normPhone($("#f_wa").value, dialSels[1]) : "",
       coachInVideo: promoYes() && role === "coach" && sub.kind === "main" && $("#f_coachVid").checked ? "yes" : "no",   // undefined = لا يُرسل، فلا يُمسح رابط محفوظ
-      email: F.email.value.trim().toLowerCase(), phone: mode === "edit" ? F.phone.value.trim() : normPhone(F.phone.value, dialSels[0]), photo: mode === "edit" && photoSame(sub) ? "" : photoJpeg(sub), vcode: F.vcode.value.trim(), token: sess.token,
+      email: F.email.value.trim().toLowerCase(), phone: mode === "edit" ? F.phone.value.trim() : normPhone(F.phone.value, dialSels[0]), photo: mode === "edit" && photoSame(sub) ? "" : photoJpeg(sub), pass: needPass() ? F.pass.value : "", pass2: needPass() ? F.pass2.value : "", token: sess.token,
     };
   }
-  const errText = (e, code) => e === "player_exists" ? t("eDup").replace("{code}", code || "") : e === "bad_phone" ? t("ePhone") : e === "bad_vcode" ? t("vBad") : e === "vcode_expired" ? t("vExp") : e === "not_found" ? t("eNotFound") : e === "net" ? t("eNet") : t("eSrv");
+  const errText = (e, code) => e === "player_exists" ? t("eDup").replace("{code}", code || "") : e === "bad_phone" ? t("ePhone") : e === "weak_pass" ? t("aeWeak") : e === "pass_mismatch" ? t("aeMis") : e === "acct_exists" ? t("aeExists") : e === "not_found" ? t("eNotFound") : e === "session" ? t("aeSess") : e === "net" ? t("eNet") : t("eSrv");
 
   $("#regForm").addEventListener("submit", async (ev) => {
     ev.preventDefault(); if (busy) return;
@@ -752,6 +757,7 @@
       if (API) { res = await post(data); if (!res || !res.ok) { const e = new Error((res && res.error) || "srv"); e.code = res && res.code; throw e; } }
       else res = mode === "edit" ? { ok: false, error: "srv" } : { ok: true, code: pfx() + "0000", demo: true };
       if (res.token) { sess.token = res.token; sess.email = data.email; }
+      if (res.sid) SID = res.sid;
       main.code = res.code; main.final = true;
       // 2) لاعبو المدرب، واحدًا تلو الآخر
       if (withPlayers()) for (const b of blocks) {
@@ -766,7 +772,7 @@
       busy = false; await finish(demo);
     } catch (err) {
       const e = err && err.message, m = $("#formErr");
-      if (e === "bad_vcode" || e === "vcode_expired") { setErr("vcode", errText(e)); sess.token = ""; $("#vbox").hidden = false; }
+      if (e === "weak_pass" || e === "pass_mismatch") { setErr(e === "pass_mismatch" ? "pass2" : "pass", errText(e)); sess.token = ""; $("#vbox").hidden = false; }
       m.textContent = (err && err.name === "AbortError") || err instanceof TypeError ? t("eNet") : errText(e, err && err.code); m.hidden = false;
       btn.disabled = false; btn.textContent = t(btn.dataset.t);
     } finally { busy = false; }
@@ -803,7 +809,7 @@
     finally { syncZip(); }
   });
 
-  /* مدرب لا يشارك: يُحفظ اللاعبون فقط، أولهم بكود تأكيد البريد والباقون بالـ token */
+  /* مدرب لا يشارك: يُحفظ اللاعبون فقط، أولهم بكلمة المرور والباقون بالـ token */
   async function saveCoachOnly(btn) {
     try {
       for (const b of blocks) {
@@ -812,13 +818,13 @@
         const d = collect(b, ""); d.action = "register";
         let r;
         try { r = await post(d); } catch (x) { b.err = errText("net"); continue; }
-        if (r && r.ok) { b.code = r.code; b.final = true; if (r.token) { sess.token = r.token; sess.email = d.email; } }
-        else if (r && (r.error === "bad_vcode" || r.error === "vcode_expired") && !sess.token) throw new Error(r.error);
+        if (r && r.ok) { b.code = r.code; b.final = true; if (r.token) { sess.token = r.token; sess.email = d.email; } if (r.sid) SID = r.sid; }
+        else if (r && (r.error === "weak_pass" || r.error === "pass_mismatch") && !sess.token) throw new Error(r.error);
         else b.err = errText(r && r.error, r && r.code);
       }
       busy = false; await finish(!API);
     } catch (err) {
-      const e = err && err.message; setErr("vcode", errText(e)); $("#vbox").hidden = false;
+      const e = err && err.message; setErr(e === "pass_mismatch" ? "pass2" : "pass", errText(e)); $("#vbox").hidden = false;
       const m = $("#formErr"); m.textContent = errText(e); m.hidden = false; btn.disabled = false; btn.textContent = t(btn.dataset.t);
     } finally { busy = false; }
   }
@@ -889,12 +895,12 @@
     set("#promoQ", coach && withPlayers() ? "promoQCoach" : "promoQ");
     $("#coachVidRow").hidden = !coach || mode === "edit";
     if (!withPlayers() && active !== main) setActive(main);
-    $("#vbox").hidden = !needCode(); syncClubs(); renderTabs();
+    $("#vbox").hidden = !needPass(); syncClubs(); renderTabs();
     $("#rememberRow").style.display = withPlayers() ? "" : "none"; $("#coachSavedNote").hidden = !withPlayers() || !coachNote;
   }
   document.querySelectorAll("input[name=role]").forEach((r) => r.addEventListener("change", () => { role = r.value; applyRole(); fillCoach(); }));   // لا يُفتح لاعب تلقائيًا: المدرب يضغط «إضافة لاعبين» بعد بياناته
   document.querySelectorAll("input[name=compete]").forEach((r) => r.addEventListener("change", () => { compete = r.value === "yes"; applyRole(); infoAll(); redraw(); }));
-  F.email.addEventListener("input", () => { $("#vbox").hidden = !needCode(); });
+  F.email.addEventListener("input", () => { $("#vbox").hidden = !needPass(); });
 
   /* ---------- تسجيل جديد أو تعديل ---------- */
   const grid = $("#cgrid"), modeBox = $("#modeBox"), lkBox = $("#lookupBox");
@@ -921,7 +927,7 @@
   $("#btnPara").addEventListener("click", () => { setType("para"); typeBox.hidden = true; showForm("new"); });
   $("#btnSup").addEventListener("click", () => { setType("sup"); typeBox.hidden = true; showForm("new"); });
   $("#typeBack").addEventListener("click", () => { typeBox.hidden = true; modeBox.hidden = false; });
-  $("#btnEdit").addEventListener("click", () => { modeBox.hidden = true; lkBox.hidden = false; $("#f_lkPhone").focus(); });
+  $("#btnEdit").addEventListener("click", () => { modeBox.hidden = true; lkBox.hidden = false; authFocus("lkBtn"); });
   /* زر «إرسال الفيديو» من الصفحة الرئيسية (player.html?video=1): دخول مباشر بالكود والإيميل والهاتف ثم الوصول لخانة الفيديو */
   const videoFlow = /[?&]video=1(?:&|$)/.test(location.search);
   if (videoFlow) {
@@ -939,7 +945,7 @@
   const mineBox = $("#mineBox"), mineErr = $("#mineErr"), mineList = $("#mineList"), mineBtn = $("#mineBtn");
   let mineCred = null, minePlayers = [], mineBusy = false, mineCoach = null, mineToken = "";
   const mineMsg = (m) => { mineErr.textContent = m; mineErr.hidden = !m; };
-  const mineErrText = (e) => (e === "not_found" ? t("mineNF") : e === "wait" ? t("mineWait") : e === "net" ? t("eNet") : t("eSrv"));
+  const mineErrText = (e) => (e === "not_found" ? t("mineNF") : e === "session" ? t("aeSess") : e === "wait" ? t("mineWait") : e === "net" ? t("eNet") : t("eSrv"));
   let mineFilter = "all";   // all | para | sup
   let mineBelt = "", mineAge = "";   // "" = الكل
   /* من «لاعبيني»: المدرب متحقق منه خلاص، فنفتح بيانات اللاعب للتعديل على طول من غير نموذج البحث */
@@ -1068,7 +1074,7 @@
         del.disabled = true; mineMsg("");
         try {
           const r = await post(Object.assign({ action: "deleteplayer", player: p.code }, mineCred), 90000);
-          if (!r || !r.ok) throw new Error((r && r.error) || "srv");
+          if (!r || !r.ok) throw new Error(btn === cardGo && r && /^(no_pass|bad_login|not_found)$/.test(r.error) ? "card_bad" : (r && r.error) || "srv");
           minePlayers = minePlayers.filter((x) => x !== p); renderMine();
         } catch (err) { del.disabled = false; mineMsg(err instanceof TypeError || err.name === "AbortError" ? t("eNet") : mineErrText(err.message)); }
       });
@@ -1092,7 +1098,7 @@
   };
   $("#mineAddP").addEventListener("click", () => mineAddAs("para"));
   $("#mineAddS").addEventListener("click", () => mineAddAs("sup"));
-  $("#btnMine").addEventListener("click", () => { modeBox.hidden = true; mineBox.hidden = false; showMineForm(); $("#f_mineCode").focus(); });
+  $("#btnMine").addEventListener("click", () => { modeBox.hidden = true; mineBox.hidden = false; showMineForm(); authFocus("mineBtn"); });
   $("#mineBack").addEventListener("click", () => { if (mineCred) return showMineForm(); mineBox.hidden = true; modeBox.hidden = false; mineMsg(""); });
   $("#f_mineCode").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
   mineBtn.addEventListener("click", async () => {
@@ -1138,7 +1144,7 @@
       if (videoFlow) { showVideoBox(res, email, phone); return; }
       await fillEdit(res, email, phone);
     } catch (e) {
-      err.textContent = e && e.message === "not_found" ? t("eNotFound") : (e && e.name === "AbortError") || e instanceof TypeError ? t("eNet") : t("eSrv"); err.hidden = false;
+      err.textContent = e && e.message === "not_found" ? t("eNotFound") : e && e.message === "session" ? t("aeSess") : (e && e.name === "AbortError") || e instanceof TypeError ? t("eNet") : t("eSrv"); err.hidden = false;
     } finally { lkBusy = false; b.disabled = false; b.textContent = t("lkBtn"); }
   });
 
@@ -1192,12 +1198,12 @@
       if (vEd.mode === "coach") { vEd.p.video = url; vNote = t("vcSavedN").replace("{c}", vEd.code); showList(); }
       else { setLocked(true); vfDone.textContent = t("vfSaved"); vfDone.hidden = false; }
     } catch (e) {
-      vfErr.textContent = e && e.message === "not_found" ? t("eNotFound") : e && e.message === "closed" ? t("vfEnded") : (e && e.name === "AbortError") || e instanceof TypeError ? t("eNet") : t("eSrv"); vfErr.hidden = false;
+      vfErr.textContent = e && e.message === "not_found" ? t("eNotFound") : e && e.message === "session" ? t("aeSess") : e && e.message === "closed" ? t("vfEnded") : (e && e.name === "AbortError") || e instanceof TypeError ? t("eNet") : t("eSrv"); vfErr.hidden = false;
     } finally { vfBusy = false; vfSave.disabled = false; vfSave.textContent = t("vfSave"); }
   });
   vfBack.addEventListener("click", () => {
     if (vEd && vEd.mode === "coach") return showList();
-    vHide(); lkBox.hidden = false; vEd = null; vfIn.value = ""; $("#f_lkCode").value = ""; $("#f_lkCode").focus();
+    vHide(); lkBox.hidden = false; vEd = null; vfIn.value = ""; $("#f_lkCode").value = ""; authReset("lkBtn"); authFocus("lkBtn");
   });
 
   /* المدرب: كود بطاقته + هاتفه + بريده → قائمة أكواد لاعبيه → يختار لاعب ويضيف رابطه → التالي → «حفظ وتأكيد» */
@@ -1271,9 +1277,159 @@
     s.hidden = false; $("#vc_note").hidden = true;
   });
   $("#vc_back").addEventListener("click", () => { vHide(); vRole.hidden = false; vcErr(""); });
-  $("#vc_out").addEventListener("click", () => { vCoach = null; $("#vc_code").value = ""; $("#vc_phone").value = ""; $("#vc_email").value = ""; vHide(); vRole.hidden = false; });
-  $("#vrPlayer").addEventListener("click", () => { vHide(); lkBox.hidden = false; $("#f_lkPhone").focus(); });
-  $("#vrCoach").addEventListener("click", () => { vHide(); vCl.hidden = false; $("#vc_code").focus(); });
+  $("#vc_out").addEventListener("click", () => { vCoach = null; $("#vc_code").value = ""; $("#vc_phone").value = ""; $("#vc_email").value = ""; authReset("vc_btn"); vHide(); vRole.hidden = false; });
+  $("#vrPlayer").addEventListener("click", () => { vHide(); lkBox.hidden = false; authFocus("lkBtn"); });
+  $("#vrCoach").addEventListener("click", () => { vHide(); vCl.hidden = false; authFocus("vc_btn"); });
+
+  /* ---------- الدخول بالمعرّف + الباسورد ---------- */
+  const AUTH_ERR = { no_pass: "aeNoPass", bad_login: "aeBad", ambiguous: "aeAmb", wait: "aeWait", not_found: "eNotFound", weak_pass: "aeWeak", pass_mismatch: "aeMis", vcode_expired: "aeVexp", bad_vcode: "aeVbad", quota: "vQuota", mail_failed: "vMail", bad_email: "eEmail", session: "aeSess", has_pass: "aeHasPass", sess_expired: "aeFpExp", card_bad: "aeCardBad", card_has_pass: "aeCardHasPass" };
+  const authErrText = (e) => t(AUTH_ERR[e] || "eSrv");
+  function authReset(id) { const w = $('.auth[data-go="' + id + '"]'); if (w && w.authReset) w.authReset(); }
+  function authFocus(id) { const w = $('.auth[data-go="' + id + '"]'); const i = w && !w.hidden && w.querySelector(".auId"); if (i) i.focus(); else if (w && w.nextElementSibling) { const f = w.nextElementSibling.querySelector("input"); if (f) f.focus(); } }
+  /* زرار العين: يظهر/يخفي كلمة المرور */
+  const EYE_ON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-7 0-11-7-11-7a19 19 0 0 1 5.1-5.9M9.9 5.2A9.6 9.6 0 0 1 12 5c7 0 11 7 11 7a19 19 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M1 1l22 22"/></svg>';
+  function addEye(inp) {
+    if (!inp || inp.dataset.eye) return; inp.dataset.eye = "1";
+    const wrap = document.createElement("span"); wrap.className = "pwWrap";
+    inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+    const b = document.createElement("button"); b.type = "button"; b.className = "pwEye"; b.tabIndex = 0;
+    const set = (show) => { inp.type = show ? "text" : "password"; b.innerHTML = show ? EYE_OFF : EYE_ON; const en = document.documentElement.lang === "en"; b.setAttribute("aria-label", show ? (en ? "Hide password" : "إخفاء كلمة المرور") : (en ? "Show password" : "إظهار كلمة المرور")); b.setAttribute("aria-pressed", show ? "true" : "false"); };
+    b.addEventListener("click", () => { set(inp.type === "password"); inp.focus(); });
+    set(false); wrap.appendChild(b);
+  }
+  document.querySelectorAll('input[type="password"]').forEach(addEye);
+  document.querySelectorAll(".auth[data-auth]").forEach((w) => {
+    const kind = w.dataset.auth, goId = w.dataset.go, goBtn = $("#" + goId), legacy = w.nextElementSibling;
+    const el = (tag, cls, key, attr) => { const x = document.createElement(tag); if (cls) x.className = cls; if (key) { x.setAttribute(attr || "data-t", key); if ((attr || "data-t") === "data-t") x.textContent = t(key); else x.placeholder = t(key); } return x; };
+    const inp = (key, type) => { const x = el("input", "", key, "data-tp"); x.type = type || "text"; x.autocomplete = type === "password" ? "current-password" : "username"; return x; };
+    const idIn = inp("au_id"); idIn.classList.add("auId");
+    const pwIn = inp("au_pass", "password");
+    const go = el("button", "btn", "au_go"); go.type = "button";
+    const err = el("p", "err auErr"); err.hidden = true;
+    const firstL = el("button", "linkBtn", "au_first"); firstL.type = "button";
+    const panel = el("div", "auPanel"); panel.hidden = true;
+    const hint = el("p", "hint", "au_firstHint");
+    const send = el("button", "btn ghost", "au_send"); send.type = "button";
+    const sent = el("p", "hint auSent"); sent.hidden = true;
+    const vIn = inp("au_vcode"); vIn.inputMode = "numeric"; vIn.autocomplete = "one-time-code";
+    const n1 = inp("au_new", "password"), n2 = inp("au_new2", "password"); n1.autocomplete = n2.autocomplete = "new-password";
+    const save = el("button", "btn", "au_save"); save.type = "button";
+    const step2 = el("div", "auStep2"); step2.hidden = true; step2.append(vIn, n1, n2, save);
+    panel.append(hint, send, sent, step2);
+    /* أول دخول بكود البطاقة: الإيميل فوق + النوع (بارا/داعم) + آخر 4 أرقام، لأن الأرقام بتتكرر بين PTP وPTS */
+    const cardL = el("button", "linkBtn", "au_cardL"); cardL.type = "button";
+    const cardBox = el("div", "auCard"); cardBox.hidden = true;
+    const cardHint = el("p", "hint", "au_cardHint");
+    const cRow = el("div", "pfx"); cRow.dir = "ltr";
+    /* PTP/PTS من القايمة، و"-2026-" ثابتة جنبها، والخانة لآخر 4 أرقام */
+    let cPfx;
+    if (kind === "coach") { cPfx = el("span"); cPfx.textContent = "PTA"; }
+    else if (!SUP_OPEN) { cPfx = el("span"); cPfx.textContent = "PTP"; }
+    else {
+      cPfx = el("select"); cPfx.setAttribute("aria-label", "PTP / PTS");
+      ["PTP", "PTS"].forEach((v) => { const o = el("option"); o.value = o.textContent = v; cPfx.appendChild(o); });
+    }
+    const cYear = el("span", "pfxMid"); cYear.textContent = "-2026-";
+    const cDig = inp("au_c4"); cDig.inputMode = "numeric"; cDig.maxLength = 4; cDig.autocomplete = "off";
+    cRow.append(cPfx, cYear, cDig);
+    const cardGo = el("button", "btn", "au_cardGo"); cardGo.type = "button";
+    cardGo.style.cssText = "display:block;margin:18px auto 0";
+    cardBox.append(cardHint, cRow, cardGo);
+    const fpBox = el("div", "auFirst"); fpBox.hidden = true;
+    const fpHint = el("p", "hint", "au_fpHint");
+    const f1 = inp("au_new", "password"), f2 = inp("au_new2", "password"); f1.autocomplete = f2.autocomplete = "new-password";
+    const fpSave = el("button", "btn", "au_save"); fpSave.type = "button";
+    fpSave.style.cssText = save.style.cssText = "display:block;margin:18px auto 0";
+    fpBox.append(fpHint, f1, f2, fpSave);
+    w.append(idIn, pwIn, go, err, fpBox, cardL, cardBox, firstL, panel);
+    [pwIn, n1, n2, f1, f2].forEach(addEye);
+    if (goBtn) goBtn.classList.add("authHide");
+    if (legacy) legacy.hidden = true;   // خانات الكود/الإيميل/التليفون القديمة: مخفية ومتملية من الجلسة بس
+    let busy = false, acct = "", timer = 0, ftok = "";
+    function firstStep(r) {   // حساب قديم: كتب كود بطاقته مكان كلمة المرور ← يختار كلمة مرور مرتين
+      ftok = r.ftok; pwIn.value = ""; panel.hidden = true; cardBox.hidden = true; cardGo.hidden = true; cardL.hidden = true; firstL.hidden = true; fpBox.hidden = false; show(""); f1.focus();
+    }
+    fpSave.addEventListener("click", () => {
+      const pass = f1.value, pass2 = f2.value;
+      if (!ftok || !pass || !pass2) return show(t("aeNeed"));
+      if (pass.length < 6 || pass.length > 64) return show(t("aeWeak"));
+      if (pass !== pass2) return show(t("aeMis"));
+      call({ action: "firstpass", ftok, pass, pass2 }, fpSave, (r) => { ftok = ""; f1.value = f2.value = ""; fpBox.hidden = true; setCard(false); useSession(r); });
+    });
+    [f1, f2].forEach((x) => x.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); fpSave.click(); } }));
+    const show = (m) => { err.textContent = m || ""; err.hidden = !m; };
+    const typeOk = (who) => kind === "coach" ? who.type === "coach" : /^PT[PS]-/.test(who.code || "");
+    function useSession(r) {
+      const who = r.who || {};
+      if (!typeOk(who)) return show(t(kind === "coach" ? "aeTypeC" : "aeTypeP"));
+      SID = r.sid || "";
+      const c = who.code || "", d4 = c.slice(-4);
+      if (goId === "lkBtn") { $("#f_lkPhone").value = who.phone || ""; $("#f_lkEmail").value = who.email || ""; $("#f_lkPfx").value = c.slice(0, 9); $("#f_lkCode").value = d4; }
+      else if (goId === "vc_btn") { $("#vc_code").value = d4; $("#vc_phone").value = who.phone || ""; $("#vc_email").value = who.email || ""; }
+      else { $("#f_mineCode").value = d4; $("#f_minePhone").value = who.phone || ""; $("#f_mineEmail").value = who.email || ""; }
+      pwIn.value = n1.value = n2.value = vIn.value = ""; panel.hidden = true; show("");
+      if (goBtn) goBtn.click();
+    }
+    async function call(body, btn, ok) {
+      if (busy) return; if (!API) return show(t("eSrv"));
+      busy = true; btn.disabled = true; show("");
+      let r = null;
+      try {
+        r = await post(body);
+        if (r && !r.ok && r.error === "set_pass" && r.ftok) { busy = false; btn.disabled = false; return firstStep(r); }
+        if (!r || !r.ok) throw new Error(btn === cardGo && r && /^(no_pass|bad_login|not_found)$/.test(r.error) ? "card_bad" : (r && r.error) || "srv");
+      }
+      catch (e) { r = null; show(e instanceof TypeError || e.name === "AbortError" ? t("eNet") : authErrText(e.message)); }
+      busy = false; btn.disabled = false;
+      if (r) ok(r);
+    }
+    go.addEventListener("click", () => {
+      const id = idIn.value.trim(), pass = pwIn.value;
+      if (!id || !pass) return show(t("aeNeed"));
+      call({ action: "login", id, pass, kind }, go, useSession);
+    });
+    [idIn, pwIn].forEach((x) => x.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go.click(); } }));
+    [vIn, n1, n2].forEach((x) => x.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); save.click(); } }));
+    firstL.addEventListener("click", () => { panel.hidden = !panel.hidden; cardBox.hidden = true; show(""); });
+    /* وضع البطاقة: تختفي خانة كلمة المرور وزرار الدخول، وتظهر الإيميل + الكود */
+    const setCard = (on) => {
+      /* في وضع البطاقة «متابعة» تتنقل جنب «رجوع» في صف الأزرار تحت */
+      const acts = goBtn && goBtn.parentNode;
+      if (acts && acts.classList.contains("acts")) {
+        if (on) { acts.insertBefore(cardGo, acts.firstChild); cardGo.style.cssText = ""; cardGo.classList.add("fill"); }
+        else if (cardGo.parentNode !== cardBox) { cardBox.append(cardGo); cardGo.style.cssText = "display:block;margin:18px auto 0"; cardGo.classList.remove("fill"); }
+      }
+      cardBox.hidden = !on; cardGo.hidden = false; cardL.hidden = false; pwIn.parentNode.hidden = on; go.hidden = on; firstL.hidden = on; panel.hidden = true; fpBox.hidden = true; show("");
+      const lk = on ? "au_cardBack" : "au_cardL"; cardL.dataset.t = lk; cardL.textContent = t(lk);
+      const pk = on ? "au_cardEmail" : "au_id"; idIn.dataset.tp = pk; idIn.placeholder = t(pk);
+    };
+    cardL.addEventListener("click", () => { const on = cardBox.hidden; setCard(on); if (on) (idIn.value.trim() ? cDig : idIn).focus(); else pwIn.focus(); });
+    cDig.addEventListener("input", () => { cDig.value = cDig.value.replace(/\D/g, "").slice(0, 4); });
+    cardGo.addEventListener("click", () => {
+      const id = idIn.value.trim(), dg = cDig.value.replace(/\D/g, "");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id) || dg.length !== 4) { show(t("aeCard")); (id ? cDig : idIn).focus(); return; }
+      const pfx = (cPfx.tagName === "SELECT" ? cPfx.value : cPfx.textContent) + "-2026-";
+      call({ action: "login", id, pass: pfx + dg, kind }, cardGo, useSession);
+    });
+    cDig.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); cardGo.click(); } });
+    send.addEventListener("click", () => {
+      const id = idIn.value.trim(); if (!id) { show(t("aeNeed")); idIn.focus(); return; }
+      call({ action: "passcode", id, lang, kind }, send, (r) => {
+        acct = r.acct || ""; sent.textContent = t("au_sent").replace("{e}", r.to || ""); sent.hidden = false; step2.hidden = false; vIn.focus();
+        let s = 60; clearInterval(timer); send.disabled = true;
+        const tick = () => { send.textContent = t("au_send") + " " + t("au_resend").replace("{s}", s); if (--s < 0) { clearInterval(timer); timer = 0; send.disabled = false; send.textContent = t("au_send"); } };
+        tick(); timer = setInterval(tick, 1000);
+      });
+    });
+    save.addEventListener("click", () => {
+      const vcode = vIn.value.replace(/\D/g, ""), pass = n1.value, pass2 = n2.value;
+      if (!acct || !vcode || !pass || !pass2) return show(t("aeNeed"));
+      if (pass !== pass2) return show(t("aeMis"));
+      call({ action: "setpass", acct, vcode, pass, pass2 }, save, useSession);
+    });
+    w.authReset = () => { setCard(false); cDig.value = ""; idIn.value = pwIn.value = vIn.value = n1.value = n2.value = f1.value = f2.value = ""; ftok = ""; fpBox.hidden = true; panel.hidden = true; step2.hidden = true; sent.hidden = true; show(""); };
+  });
 
   /* دخول مباشر للفيديو بنوع اللاعب: player.html?video=1&role=player أو role=coach */
   const roleQ = (new URLSearchParams(location.search)).get("role");

@@ -15,7 +15,7 @@ mo.observe(d,{childList:true,subtree:true});document.addEventListener("DOMConten
 <link rel="preload" href="assets/fonts/cairo.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css?v=20261115a">
 <link rel="stylesheet" href="card.css?v=20261109">
-<link rel="stylesheet" href="player.css?v=20261117a">
+<link rel="stylesheet" href="player.css?v=20261210a">
 <link rel="stylesheet" href="bulk.css?v=20261118e">
 </head>
 <body>
@@ -66,10 +66,13 @@ mo.observe(d,{childList:true,subtree:true});document.addEventListener("DOMConten
   </section>
   <section class="mode" id="lookupBox" hidden>
     <h2 class="foil" data-t="lkT">تعديل بطاقة لاعب</h2>
-    <p class="hint" data-t="lkHint">أدخل رقم الهاتف والبريد الإلكتروني المسجَّلين وكود اللاعب الظاهر على بطاقته. وبعد التأكد من البيانات تُفتح صفحة تعديلها.</p>
+    <p class="hint" data-t="lkHint">ادخل بكود اللاعب أو الهاتف أو البريد مع كلمة المرور. وبعد الدخول تُفتح صفحة تعديل البطاقة.</p>
+    <div class="auth" data-auth="player" data-go="lkBtn"></div>
+    <div class="legacy" hidden>
     <div class="fld"><label for="f_lkPhone" data-t="lkPhone">رقم الهاتف المسجَّل</label><input id="f_lkPhone" type="tel" inputmode="tel" dir="ltr" placeholder="+20 100 000 0000" autocomplete="tel"></div>
     <div class="fld"><label for="f_lkEmail" data-t="lkEmail">البريد الإلكتروني</label><input id="f_lkEmail" type="email" dir="ltr" autocomplete="email"></div>
     <div class="fld"><label for="f_lkCode" data-t="lkCode">كود اللاعب (آخر 4 أرقام فقط)</label><div class="pfx" dir="ltr"><select id="f_lkPfx" aria-label="Code prefix"><option value="PTP-2026-">PTP-2026-</option><option value="PTS-2026-">PTS-2026-</option></select><input id="f_lkCode" type="text" dir="ltr" inputmode="numeric" maxlength="4" placeholder="0001" autocomplete="off"></div></div>
+    </div>
     <p class="err big" id="lkErr" role="alert" hidden></p>
     <div class="acts"><button class="btn fill" id="lkBtn" type="button" data-t="lkBtn">عرض البيانات</button><button class="btn" id="lkBack" type="button" data-t="lkBack">رجوع</button></div>
   </section>
@@ -83,10 +86,13 @@ mo.observe(d,{childList:true,subtree:true});document.addEventListener("DOMConten
   </section>
   <section class="mode" id="vCoachLogin" hidden>
     <h2 class="foil" data-t="vlT">إرسال الفيديو</h2>
-    <p class="hint" data-t="vcHint">أدخل آخر 4 أرقام من كود بطاقة المدرب مع الهاتف والبريد المسجلين. تظهر لك أكواد لاعبيك لتضيف رابط فيديو كل لاعب.</p>
+    <p class="hint" data-t="vcHint">ادخل بكود بطاقة المدرب أو هاتفك أو بريدك مع كلمة المرور. تظهر لك أكواد لاعبيك لتضيف رابط فيديو كل لاعب.</p>
+    <div class="auth" data-auth="coach" data-go="vc_btn"></div>
+    <div class="legacy" hidden>
     <div class="fld"><label for="vc_code" data-t="mineCode">كود بطاقة المدرب (آخر 4 أرقام فقط)</label><div class="pfx" dir="ltr"><span>PTA-2026-</span><input id="vc_code" type="text" dir="ltr" inputmode="numeric" maxlength="4" placeholder="0001" autocomplete="off"></div></div>
     <div class="fld"><label for="vc_phone" data-t="lkPhone">رقم الهاتف المسجَّل</label><input id="vc_phone" type="tel" inputmode="tel" dir="ltr" placeholder="+20 100 000 0000" autocomplete="tel"></div>
     <div class="fld"><label for="vc_email" data-t="lkEmail">البريد الإلكتروني</label><input id="vc_email" type="email" dir="ltr" autocomplete="email"></div>
+    </div>
     <p class="err big" id="vc_err" role="alert" hidden></p>
     <div class="acts"><button class="btn fill" id="vc_btn" type="button" data-t="vcBtn">عرض لاعبيّ</button><button class="btn" id="vc_back" type="button" data-t="lkBack">رجوع</button></div>
   </section>
@@ -114,10 +120,13 @@ mo.observe(d,{childList:true,subtree:true});document.addEventListener("DOMConten
   <section class="mode" id="mineBox" hidden>
     <h2 class="foil" data-t="mineT">لاعبيني</h2>
     <div id="mineForm">
-      <p class="hint" data-t="mineHint">أدخل آخر 4 أرقام من كود بطاقة المدرب مع الهاتف والبريد المسجلين في البطاقة. تظهر هنا اللاعبون الذين سجلتهم بنفس البريد وكود البطاقة.</p>
+      <p class="hint" data-t="mineHint">ادخل بكود بطاقة المدرب أو هاتفك أو بريدك مع كلمة المرور. تظهر هنا اللاعبون الذين سجلتهم.</p>
+      <div class="auth" data-auth="coach" data-go="mineBtn"></div>
+      <div class="legacy" hidden>
       <div class="fld"><label for="f_mineCode" data-t="mineCode">كود بطاقة المدرب (آخر 4 أرقام فقط)</label><div class="pfx" dir="ltr"><span>PTA-2026-</span><input id="f_mineCode" type="text" dir="ltr" inputmode="numeric" maxlength="4" placeholder="0001" autocomplete="off"></div></div>
       <div class="fld"><label for="f_minePhone" data-t="lkPhone">رقم الهاتف المسجَّل</label><input id="f_minePhone" type="tel" inputmode="tel" dir="ltr" placeholder="+20 100 000 0000" autocomplete="tel"></div>
       <div class="fld"><label for="f_mineEmail" data-t="lkEmail">البريد الإلكتروني</label><input id="f_mineEmail" type="email" dir="ltr" autocomplete="email"></div>
+      </div>
     </div>
     <p class="err big" id="mineErr" role="alert" hidden></p>
     <div class="minesearch" id="mineSearchBox" hidden><label class="sr" for="mineSearch" data-t="mineSearchL">ابحث عن لاعب</label><input id="mineSearch" type="search" autocomplete="off" enterkeyhint="search" data-tp="mineSearchPh" placeholder="ابحث بالكود أو الاسم أو النادي"></div>
@@ -206,7 +215,7 @@ mo.observe(d,{childList:true,subtree:true});document.addEventListener("DOMConten
           <div class="fld" id="coachRow"><label for="f_coach" id="l_coach" data-t="coach">كود المدرب (اختياري)</label><div class="pfx" dir="ltr"><span>PTA-2026-</span><input id="f_coach" type="text" inputmode="numeric" maxlength="4" placeholder="0001" autocomplete="off"></div><p class="hint" id="h_coach" data-t="coachHint">آخر 4 أرقام من كود المدرب الظاهر على بطاقة المدرب، إن وُجد.</p><p class="err" id="e_coach" hidden></p></div>
           <div class="fld" id="guardianRow"><label for="f_guardian" data-t="guardian">اسم ولي الأمر</label><input id="f_guardian" type="text" maxlength="60"><p class="hint" data-t="guardianHint">مطلوب إذا كان عمر اللاعب أقل من 18 سنة.</p><p class="err" id="e_guardian" hidden></p></div>
           <div class="fld"><label for="f_email" data-t="email">البريد الإلكتروني (إجباري)</label><input id="f_email" type="email" maxlength="120" dir="ltr" autocomplete="email" inputmode="email"><p class="hint" data-t="emailHint">يمكن استخدام نفس البريد لتسجيل أكثر من لاعب (مثل الإخوة).</p><p class="err" id="e_email" hidden></p></div>
-          <div class="fld" id="vbox"><label for="f_vcode" data-t="vLbl">كود تأكيد البريد (6 أرقام)</label><div style="display:flex;gap:8px"><input id="f_vcode" type="text" inputmode="numeric" maxlength="6" dir="ltr" autocomplete="one-time-code" style="flex:1"><button type="button" class="btn" id="btnSendCode" data-t="vSend">أرسل الكود</button></div><p class="hint" id="vMsg" data-t="vHint">اضغط «أرسل الكود» وسيصلك كود على بريدك (تفقّد البريد المزعج أيضًا).</p><p class="err" id="e_vcode" hidden></p></div>
+          <div id="vbox"><div class="fld"><label for="f_pass" data-t="pLbl">كلمة المرور (6 أحرف على الأقل)</label><input id="f_pass" type="password" maxlength="64" dir="ltr" autocomplete="new-password"><p class="hint" data-t="pHint">ستدخل بها بعد ذلك مع بريدك أو رقم هاتفك.</p><p class="err" id="e_pass" hidden></p></div><div class="fld"><label for="f_pass2" data-t="p2Lbl">تأكيد كلمة المرور</label><input id="f_pass2" type="password" maxlength="64" dir="ltr" autocomplete="new-password"><p class="err" id="e_pass2" hidden></p></div></div>
           <div class="fld"><label for="f_phone" data-t="phone">رقم الهاتف (إجباري، مع رمز الدولة)</label><div class="phonewrap"><select id="f_phoneDial" aria-label="رمز الدولة"></select><input id="f_phone" type="tel" inputmode="tel" dir="ltr" placeholder="100 000 0000" autocomplete="tel-national" maxlength="25"></div><p class="hint" data-t="dialHint">الرمز يتحدد حسب الدولة، ولو رقمك من دولة أخرى غيّره من القائمة.</p><p class="err" id="e_phone" hidden></p></div>
         </fieldset>
 

@@ -6,11 +6,11 @@
   if (!/[?&]demo=1(&|$)/.test(location.search)) return;
   /* وضع التجربة محلي فقط (localhost أو ملف على الجهاز): على الموقع المنشور مغلق لحد ما يُعلن عن اللاعب الداعم */
   if (!/^(localhost|127\.0\.0\.1|\[::1\])?$/.test(location.hostname)) return;
-  const KEY = "ptk_demo_v2";
+  const KEY = "ptk_demo_v3";   // غيّر الرقم لما تتغيّر بيانات seed عشان التبويبات المفتوحة تاخد الجديد
   const seed = () => {
     const P = (code, nameAr, nameEn, clubAr, clubEn, birth, belt, para, gender, phone, guardian) => ({
       code, role: "player", nameAr, nameEn, clubAr, clubEn, countryAr: "مصر", countryEn: "Egypt", birth, belt, para, gender, phone, guardian,
-      coachCode: "PTA-2026-0000", email: "demo@example.com", fake: true, promo: "no", whatsapp: "", coachInVideo: "no", video: "",
+      coachCode: "PTA-2026-0000", email: code.endsWith("9001") ? "demo@example.com" : "demo" + code.slice(-4) + "@example.com", fake: true, promo: "no", whatsapp: "", coachInVideo: "no", video: "",
     });
     return {
       next: { PTP: 9011, PTS: 9011 },
@@ -63,8 +63,52 @@
 
   window.PTK_DEMO = async function (b) {
     await wait(350);   // إحساس بسيط بالانتظار زي السيرفر الحقيقي
+    // زي السيرفر: أكشنات بيانات اللاعبين محتاجة جلسة دخول بالباسورد
+    if (["lookup", "setvideo", "myplayers", "playercard", "playerphoto", "deleteplayer", "update"].indexOf(b.action) >= 0 && b.sid !== "demo-sid")
+      return { ok: false, error: "session" };
     switch (b.action) {
       case "sendcode": return { ok: true };
+      /* حسابات بكلمة مرور (تجربة): المدرب 0000 ولاعبي الشيت الوهمي. الكلمة الافتراضية 123456، كود التأكيد 111111 */
+      case "login": case "passcode": case "setpass": case "firstpass": {
+        db.pass = db.pass || {}; db.acct = db.acct || {};
+        const acc = (id) => {
+          const s = String(id || "").trim().toLowerCase(), dg = s.replace(/\D/g, "");
+          if (b.kind === "coach") return (/^(pta-2026-)?0000$/.test(s) || s === "demo@example.com") ? { code: "PTA-2026-0000", type: "coach", nameAr: "مدرب تجريبي", nameEn: "Demo Coach", email: "demo@example.com", phone: "+201000000000" } : null;
+          const x = db.players.find((p) => p.code.toLowerCase() === s || (s.includes("@") && String(p.email || "").toLowerCase() === s) || (s.length === 4 && p.code.endsWith("-" + s)) || (dg.length >= 8 && String(p.phone).replace(/\D/g, "").endsWith(dg.slice(-8))));
+          return x ? { code: x.code, type: "player", nameAr: x.nameAr, nameEn: x.nameEn, email: x.email, phone: x.phone } : null;
+        };
+        const sess = (w) => ({ ok: true, sid: "demo-sid", token: "demo", who: w });
+        if (b.action === "login") {
+          const w = acc(b.id); if (!w) return { ok: false, error: "not_found" };
+          const p = db.pass[w.code], pw = String(b.pass || "").trim(), id = String(b.id || "").trim();
+          // حساب قديم من غير باسورد: كود البطاقة (أو 4 أرقام) مكان الباسورد، والمعرّف لازم نفس الإيميل المسجّل — زي السيرفر
+          const isCard = pw.toUpperCase().replace(/\s/g, "") === w.code;   // الكود كامل بس، مش 4 أرقام
+          if (!p && isCard && /@/.test(id) && String(w.email || "").toLowerCase() === id.toLowerCase()) {
+            const ft = "ft-" + Date.now(); db.ftok = { [ft]: w }; save();
+            return { ok: false, error: "set_pass", ftok: ft, who: w };
+          }
+          if (p && isCard && /@/.test(id) && String(w.email || "").toLowerCase() === id.toLowerCase()) return { ok: false, error: "card_has_pass" };
+      if (!p) return { ok: false, error: "no_pass" };
+          return p === b.pass ? sess(w) : { ok: false, error: "bad_login" };
+        }
+        if (b.action === "firstpass") {
+          if (String(b.pass || "").length < 6) return { ok: false, error: "weak_pass" };
+          if (b.pass !== b.pass2) return { ok: false, error: "pass_mismatch" };
+          const w = (db.ftok || {})[b.ftok]; if (!w) return { ok: false, error: "sess_expired" };
+          if (db.pass[w.code]) return { ok: false, error: "has_pass" };
+          db.pass[w.code] = b.pass; delete db.ftok[b.ftok]; save(); return sess(w);
+        }
+        if (b.action === "passcode") {
+          const w = acc(b.id); if (!w) return { ok: false, error: "not_found" };
+          const id = "demo-" + w.code; db.acct[id] = w; save();
+          return { ok: true, acct: id, to: "d***@example.com", has: !!db.pass[w.code] };
+        }
+        const w = db.acct[b.acct]; if (!w) return { ok: false, error: "not_found" };
+        if (String(b.pass || "").length < 6) return { ok: false, error: "weak_pass" };
+        if (b.pass !== b.pass2) return { ok: false, error: "pass_mismatch" };
+        if (String(b.vcode) !== "111111") return { ok: false, error: "bad_vcode" };
+        db.pass[w.code] = b.pass; save(); return sess(w);
+      }
       case "myplayers":
         return { ok: true, token: "demo", coach: { nameAr: "مدرب تجريبي", nameEn: "Demo Coach", countryAr: "مصر", countryEn: "Egypt", clubs: [{ ar: "نادي الاختبار", en: "Demo Club" }, { ar: "نادي التجربة", en: "Trial Club" }] },
           players: db.players.filter((x) => x.role === "player").map((x) => ({ code: x.code, nameAr: x.nameAr, nameEn: x.nameEn, clubAr: x.clubAr, clubEn: x.clubEn, countryAr: x.countryAr, countryEn: x.countryEn,
@@ -82,11 +126,16 @@
         x.video = b.video; save(); return { ok: true, code: x.code };
       }
       case "register": {
+        // تسجيل جديد: كلمة مرور مرتين بدل كود الإيميل (المدرب اللي بيسجّل لاعبيه بجلسته مش محتاج)
+        const withPass = b.sid !== "demo-sid";
+        if (withPass && String(b.pass || "").length < 6) return { ok: false, error: "weak_pass" };
+        if (withPass && b.pass !== b.pass2) return { ok: false, error: "pass_mismatch" };
         const k = b.ptype === "sup" ? "PTS" : "PTP", code = k + "-2026-" + db.next[k]++;
         const o = Object.assign(pick(b), { code });
         if (k === "PTS") o.para = "";
-        db.players.push(o); if (b.photo) photos[code] = b.photo; save();
-        return { ok: true, code, token: "demo" };
+        db.players.push(o); if (b.photo) photos[code] = b.photo;
+        db.pass = db.pass || {}; if (withPass) db.pass[code] = b.pass; save();
+        return withPass ? { ok: true, code, token: "demo", sid: "demo-sid" } : { ok: true, code, token: "demo" };
       }
       case "update": {
         const x = find(b.code);
@@ -113,8 +162,8 @@
     const d = document.createElement("div"); d.id = "demoBar"; d.setAttribute("role", "status");
     d.style.cssText = "position:sticky;top:0;z-index:999;background:#f2c91b;color:#111;font:700 14px/1.5 Cairo,system-ui,sans-serif;text-align:center;padding:8px 16px";
     d.innerHTML = en
-      ? "Demo version: nothing is saved. Any verification code works, and to open «My Players» enter any 4 digits, phone and email. <a href='player.html' style='color:#111'>Real page</a>"
-      : "نسخة تجريبية: لا يتم حفظ أي بيانات. أي كود تأكيد يشتغل، ولفتح «لاعبيني» اكتب أي 4 أرقام وأي هاتف وبريد. <a href='player.html' style='color:#111'>الصفحة الحقيقية</a>";
+      ? "Demo version: nothing is saved. Coach: demo@example.com with card code 0000 in the password field, then set a password. Forgot-password code: 111111. <a href='player.html' style='color:#111'>Real page</a>"
+      : "نسخة تجريبية: لا يتم حفظ أي بيانات. المدرب: demo@example.com وكود البطاقة 0000 مكان كلمة المرور، وبعدها اختار كلمة مرور. كود «نسيت كلمة المرور»: 111111. <a href='player.html' style='color:#111'>الصفحة الحقيقية</a>";
     document.body.prepend(d);
   };
   if (document.body) bar(); else document.addEventListener("DOMContentLoaded", bar);

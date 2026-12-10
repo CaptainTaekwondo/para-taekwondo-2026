@@ -167,3 +167,22 @@ html.sup .ppara{display:none!important}
 .beltsel select{min-height:44px;min-width:0;padding:0 1rem;border-radius:99px;border:1.5px solid rgba(244,203,85,.55);background:rgba(3,10,36,.7);color:var(--gold1);font:700 .95rem var(--fb);cursor:pointer}
 .beltsel select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(244,203,85,.2)}
 .beltsel option{background:#030a24;color:#fff4bd}
+/* auth: id + password login */
+.pwWrap{position:relative;display:block;width:100%}
+.pwWrap input{width:100%;padding-left:2.9rem!important}
+.cform .pwWrap input[type]{padding:.7rem .9rem;border-radius:12px;border:1.5px solid rgba(248,113,113,.45);background:rgba(225,29,72,.12);color:var(--txt);font:600 1rem var(--fb);line-height:1.5}
+.cform .pwWrap input[type]:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.cform .pwWrap input[aria-invalid=true]{border-color:var(--red2)}
+.pwEye{position:absolute;left:.35rem;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#9cc0ff;cursor:pointer;padding:0}
+.pwEye:hover{color:var(--gold2);background:rgba(244,203,85,.1)}
+.pwEye:focus-visible{outline:3px solid var(--gold2);outline-offset:1px}
+.authHide,.auth [hidden]{display:none!important}
+.auth{display:flex;flex-direction:column;gap:.7rem;max-width:420px;margin:.9rem auto 0;text-align:start}
+.auth input{width:100%;min-height:44px;padding:.7rem .9rem;border-radius:12px;border:1.5px solid rgba(156,192,255,.35);background:rgba(3,10,36,.7);color:var(--txt);font:600 1rem var(--fb);line-height:1.5}
+.auth input:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(244,203,85,.2)}
+.auth .btn{align-self:center}
+.linkBtn{align-self:center;min-height:44px;padding:0 .6rem;background:transparent;border:0;color:var(--gold1);text-decoration:underline;text-underline-offset:4px;font:700 .92rem var(--fb);cursor:pointer}
+.linkBtn:focus-visible{outline:2px solid var(--gold2);border-radius:8px}
+.auPanel,.auStep2{display:flex;flex-direction:column;gap:.6rem;padding:.9rem;border:1px solid rgba(244,203,85,.25);border-radius:14px;background:rgba(3,10,36,.35)}
+.auStep2{padding:0;border:0;background:none}
+.btn.ghost{border-color:rgba(244,203,85,.5);background:transparent}
