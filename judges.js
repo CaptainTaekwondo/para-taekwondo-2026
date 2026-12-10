@@ -27,6 +27,8 @@
   const L = src => LITE && src ? String(src).replace(/\.webp(\?|$)/, "-lite.webp$1") : src;
   /* صور الكروت للعرض: النت البطيء = -lite (الأخف)، النت الكويس = -md (800px بدل 978، بنفس الجودة على الشاشة). التحميل PNG/JPG/PDF بيستخدم الأصل الكامل */
   const M = src => src ? String(src).replace(/\.webp(\?|$)/, (LITE ? "-lite" : "-md") + ".webp$1") : src;
+  /* الاسم حسب لغة الصفحة: الإنجليزي لو موجود، وإلا العربي */
+  const nm = p => (window.I18N && I18N.lang === "en" && p.nameEn) ? p.nameEn : p.name;
   function flagOf(p) {
     const k = String(p.country || "").toLowerCase(), n = typeof JUDGES_COUNTRIES !== "undefined" && JUDGES_COUNTRIES[k];
     if (!n) return "";
@@ -34,7 +36,7 @@
     return `<span class="jflag"><span class="fpole"></span><span class="fw" role="img" aria-label="${esc(n)}" style="--fl:url('assets/flags/${k}.webp')">${s}</span><b>${esc(n)}</b></span>`;
   }
   function tplCard(p, cls, k) {
-    const inner = p.photo ? `<img src="${esc(L(p.photo))}"${LITE ? ` onerror="this.onerror=null;this.src='${esc(p.photo)}'"` : ""} alt="${esc(p.name)}" loading="lazy">` : `<span class="ini foil" aria-hidden="true">★</span>`;
+    const inner = p.photo ? `<img src="${esc(L(p.photo))}"${LITE ? ` onerror="this.onerror=null;this.src='${esc(p.photo)}'"` : ""} alt="${esc(nm(p))}" loading="lazy">` : `<span class="ini foil" aria-hidden="true">★</span>`;
     const chief = /chief/.test(cls || "");
     const bg = chief && C.judgeCardChief ? C.judgeCardChief : C.judgeCardBg;
     const live = !/slot/.test(cls || "");
@@ -42,13 +44,13 @@
       `<i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✦</i><i class="sp s4">✦</i><i class="sp s5">✦</i>` +
       `<div class="tph${p.fit === "contain" ? " contain" : ""}">${inner}<span class="wmt"><i style="--wmt:url('${esc(L(C.watermarkTile || "assets/judges/watermark-tile.webp"))}')"></i></span></div>` +
       (codeOf(p) !== "—" ? `<div class="rcode" style="--pat:${patUrl(codeOf(p)).replace(/"/g, "&quot;")}"></div>` : "") +
-      `<h3 class="tnm">${esc(p.name)}</h3>` +
+      `<h3 class="tnm">${esc(nm(p))}</h3>` +
       `<div class="tcode"><b class="ltr">${esc(codeOf(p))}</b></div></div>`;
     const back = live ? `<div class="back"${C.judgeCardBack ? ` style="--bk:url('${esc(M(C.judgeCardBack))}')"` : ""}><div class="bin">
         <div class="g1">
           <img class="b1" src="${L("assets/champion.webp")}" alt="" width="72" height="72">
           <div class="bt">بطولة أساسيات البارا تايكوندو 2026</div>
-          <div class="bn">${esc(p.name)}</div>
+          <div class="bn">${esc(nm(p))}</div>
         </div>
         <div class="g2">
           <div class="bd">حمّل البطاقة</div>
@@ -67,11 +69,11 @@
     const k = items.push({ p, chief: /chief/.test(cls || "") }) - 1;
     if (C.judgeCardBg) return tplCard(p, cls, k);
     const inner = p.photo
-      ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`
+      ? `<img src="${esc(p.photo)}" alt="${esc(nm(p))}" loading="lazy">`
       : `<span class="ini foil" aria-hidden="true">★</span>`;
     return `<article class="jc ${cls || ""}"><div class="frame"><div class="glass${p.fit === "contain" ? " contain" : ""}">${inner}</div></div>` +
       `<div class="role">${esc(p.role || "حكم")}</div>` +
-      `<div class="plate"><h3 class="nm">${esc(p.name)}</h3></div>` +
+      `<div class="plate"><h3 class="nm">${esc(nm(p))}</h3></div>` +
       `<div class="code"><b class="ltr">${esc(codeOf(p))}</b></div>${flagOf(p)}</article>`;
   }
 
@@ -426,9 +428,9 @@
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "rtl";
     // الاسم على الشريط الذهبي
     const nx = W * (.14 + .72 / 2), ny = H * (.759 + .086 / 2), nw = W * .70;
-    fitText(ctx, p.name, nw, 74 * S * .8, 800);
+    fitText(ctx, nm(p), nw, 74 * S * .8, 800);
     ctx.fillStyle = "#2a1700"; ctx.shadowColor = "rgba(255,255,255,.65)"; ctx.shadowOffsetY = 1 * S; ctx.shadowBlur = 0;
-    ctx.fillText(p.name, nx, ny); ctx.shadowColor = "transparent";
+    ctx.fillText(nm(p), nx, ny); ctx.shadowColor = "transparent";
     // الكود
     const code = codeOf(p);
     fitText(ctx, code, W * .44, 36 * S * .8, 700);
@@ -528,8 +530,8 @@
     if ("wordSpacing" in ctx) ctx.wordSpacing = `${8 * S}px`;
     divider(490, 250);
     // 4) الاسم بذهبي لامع
-    fitText(ctx, p.name, pw * .8, 64 * S, 800);
-    ctx.fillStyle = gold(524 * S, 598 * S); ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 10 * S; ctx.shadowOffsetY = 3 * S; ctx.fillText(p.name, cx, 562 * S); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    fitText(ctx, nm(p), pw * .8, 64 * S, 800);
+    ctx.fillStyle = gold(524 * S, 598 * S); ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 10 * S; ctx.shadowOffsetY = 3 * S; ctx.fillText(nm(p), cx, 562 * S); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     if ("wordSpacing" in ctx) ctx.wordSpacing = "0px";
     divider(634, 250);
     // 5) لوجو كابتن تايكوندو: أشعة ذهبية + توهج + أغصان غار + حلقة
@@ -682,7 +684,7 @@
     btn.textContent = I18N.lang === "en" ? "عربي" : "English";
   }
   if (btn && window.I18N) {
-    btn.addEventListener("click", () => { I18N.setLang(I18N.lang === "en" ? "ar" : "en"); lb(); });
+    btn.addEventListener("click", () => { I18N.setLang(I18N.lang === "en" ? "ar" : "en"); render(); lb(); });
     I18N.setLang(I18N.lang, true); lb();
   }
 })();
