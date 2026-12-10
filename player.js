@@ -929,6 +929,12 @@
     modeBox.hidden = true; $("#vRoleBox").hidden = false;
   }
 
+  /* دخول مباشر بنوع اللاعب: player.html?type=sup أو ?type=para */
+  const typeQ = (new URLSearchParams(location.search)).get("type");
+  if ((typeQ === "sup" && SUP_OPEN) || typeQ === "para") {
+    modeBox.hidden = true; setType(typeQ); typeBox.hidden = true; showForm("new");
+  }
+
   /* «لاعبيني»: قائمة لاعبي المدرب بعد التحقق من الكود والهاتف والبريد */
   const mineBox = $("#mineBox"), mineErr = $("#mineErr"), mineList = $("#mineList"), mineBtn = $("#mineBtn");
   let mineCred = null, minePlayers = [], mineBusy = false, mineCoach = null, mineToken = "";
