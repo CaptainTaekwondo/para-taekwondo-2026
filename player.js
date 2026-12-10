@@ -1275,6 +1275,11 @@
   $("#vrPlayer").addEventListener("click", () => { vHide(); lkBox.hidden = false; $("#f_lkPhone").focus(); });
   $("#vrCoach").addEventListener("click", () => { vHide(); vCl.hidden = false; $("#vc_code").focus(); });
 
+  /* دخول مباشر للفيديو بنوع اللاعب: player.html?video=1&role=player أو role=coach */
+  const roleQ = (new URLSearchParams(location.search)).get("role");
+  if (videoFlow && roleQ === "player") { vHide(); lkBox.hidden = false; }
+  if (videoFlow && roleQ === "coach") { vHide(); vCl.hidden = false; }
+
   /* ---------- الفيديو الترويجي ---------- */
   const promoYes = () => ($("input[name=promo]:checked") || {}).value === "yes";
   $("#promoBox").addEventListener("change", () => { $("#promoMore").hidden = !promoYes(); });
