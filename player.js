@@ -1398,4 +1398,10 @@
   };
   fillSelects(); applyRole(); infoAll();
   Promise.all([assetsReady, fontsReady]).then(() => { applyLang(); canvas.classList.add("ready"); });
+
+  /* دخول مباشر لـ«لاعبيني»: player.html?mine=1 */
+  if (/[?&]mine=1(?:&|$)/.test(location.search)) { modeBox.hidden = true; mineBox.hidden = false; showMineForm(); }
+
+  /* دخول مباشر لتعديل البطاقة: player.html?edit=1 */
+  if (/[?&]edit=1(?:&|$)/.test(location.search)) { modeBox.hidden = true; lkBox.hidden = false; }
 })();
