@@ -146,7 +146,7 @@
 @media(max-width:900px){.jkick{display:none}}
 
 /* الاسم الطويل (الإنجليزي) يتقلص ليبقى داخل الشريط الذهبي */
-html[lang="en"] .jc.tpl .tnm{font-size:calc(var(--w)*.052);line-height:1.05;text-wrap:balance}
+html[lang="en"] .jc.tpl .tnm{font-size:calc(var(--w)*.06);font-weight:900;line-height:1.05;letter-spacing:.01em;text-wrap:balance}
 .jc.tpl .tnm{overflow:hidden}
 
 /* ================= قلب الكرت وظهره ================= */
@@ -482,6 +482,7 @@ html[lang="en"] .jplate.pill .ptxt{font-size:9cqw}
 .jflag{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:calc(var(--w)*.03);margin-top:calc(var(--w)*.03);color:#fff0a8;font:700 calc(var(--w)*.06)/1.2 var(--fb)}
 .jflag{direction:ltr}
 .jflag b{direction:rtl}
+html[lang="en"] .jflag b{direction:ltr;letter-spacing:.04em}
 .jflag .fpole{flex:none;width:calc(var(--w)*.012);height:calc(var(--w)*.15);align-self:flex-start;border-radius:3px;background:linear-gradient(90deg,#fff4bd,#c58a18 60%,#7a5410);box-shadow:0 1px 4px rgba(0,0,0,.6);margin-inline-end:calc(var(--w)*-.03);position:relative}
 .jflag .fpole:before{content:"";position:absolute;top:-4px;left:50%;width:calc(var(--w)*.022);height:calc(var(--w)*.022);transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8cf,#d9a21f 70%);box-shadow:0 0 4px rgba(244,203,85,.8)}
 .jflag .fw{position:relative;flex:none;display:flex;width:calc(var(--w)*.2);height:calc(var(--w)*.133);align-self:flex-start;margin-top:calc(var(--w)*.006);filter:drop-shadow(0 0 .6px rgba(255,255,255,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.55));transform-origin:0 50%}

@@ -30,7 +30,8 @@
   /* الاسم حسب لغة الصفحة: الإنجليزي لو موجود، وإلا العربي */
   const nm = p => (window.I18N && I18N.lang === "en" && p.nameEn) ? p.nameEn : p.name;
   function flagOf(p) {
-    const k = String(p.country || "").toLowerCase(), n = typeof JUDGES_COUNTRIES !== "undefined" && JUDGES_COUNTRIES[k];
+    const k = String(p.country || "").toLowerCase(), en = window.I18N && I18N.lang === "en";
+    const n = (en && typeof JUDGES_COUNTRIES_EN !== "undefined" && JUDGES_COUNTRIES_EN[k]) || (typeof JUDGES_COUNTRIES !== "undefined" && JUDGES_COUNTRIES[k]);
     if (!n) return "";
     let s = ""; for (let i = 0; i < 32; i++) s += `<i style="--i:${i};background-position:${(i * 100 / 31).toFixed(2)}% 0"></i>`;
     return `<span class="jflag"><span class="fpole"></span><span class="fw" role="img" aria-label="${esc(n)}" style="--fl:url('assets/flags/${k}.webp')">${s}</span><b>${esc(n)}</b></span>`;
