@@ -462,4 +462,7 @@
   $("#f_coachVid").addEventListener("change", (e) => { $("#coachImg").hidden = !e.target.checked; });
 
   Promise.all([assetsReady, fontsReady]).then(() => { applyLang(); $("#card").classList.add("ready"); });
+
+  /* دخول مباشر لتسجيل المدرب: card.html?new=1 */
+  if (/[?&]new=1(?:&|$)/.test(location.search)) showForm("new");
 })();
