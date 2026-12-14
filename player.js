@@ -987,7 +987,25 @@
     btn.disabled = false;
   }
   /* معاينة بطاقة اللاعب: تترسم فورًا من بياناته، وصورته تتحمّل بعدها وتتحفظ عشان ماتتطلبش تاني (نفس فكرة نظام التحكيم) */
-  const idModal = $("#idModal"), idc = $("#idc"), idCtx = idc.getContext("2d"), photoCache = new Map();
+  const idModal = $("#idModal"), idc = $("#idc"), idCtx = idc.getContext("2d"), photoCache = new Map(), photoPending = new Map();
+  /* صورة اللاعب: كاش + طلب واحد مشترك (التحميل المسبق وفتح البطاقة ما يكرروش الطلب) */
+  function getPhoto(code, cred) {
+    if (photoCache.has(code)) return Promise.resolve(photoCache.get(code));
+    if (photoPending.has(code)) return photoPending.get(code);
+    const pr = post(Object.assign({ action: "playerphoto", player: code }, cred), 60000)
+      .then((r) => (r && r.ok ? loadImg(r.photo) : null))
+      .then((im) => { if (im) photoCache.set(code, im); return im; })
+      .catch(() => null)
+      .finally(() => photoPending.delete(code));
+    photoPending.set(code, pr); return pr;
+  }
+  /* تحميل مسبق في الخلفية بعد ظهور القائمة، 3 طلبات في نفس الوقت */
+  function prefetchPhotos(players, cred) {
+    if (!API) return;
+    const q = (players || []).filter((p) => p && p.hasPhoto && !photoCache.has(p.code)).map((p) => p.code);
+    const run = async () => { while (q.length) await getPhoto(q.shift(), cred); };
+    for (let i = 0; i < 3; i++) run();
+  }
   let idCur = null, idBack = null;
   const idMsg = (m) => { const e = $("#idMsg"); e.textContent = m; e.hidden = !m; };
   function drawId() { if (!idCur) return; safe(() => drawCard(idCtx, idCur)); }
@@ -1000,9 +1018,8 @@
     idModal.hidden = false; document.documentElement.classList.add("guide-lock"); drawId(); $("#idX").focus();
     if (!idCur.photo && p.hasPhoto && API) {
       const want = p.code; idMsg(t("mineLoadPhoto"));
-      post(Object.assign({ action: "playerphoto", player: want }, mineCred), 60000)
-        .then((r) => (r && r.ok ? loadImg(r.photo) : null))
-        .then((im) => { if (!im) return; photoCache.set(want, im); if (idCur && idCur.code === want) { idCur.photo = im; idMsg(""); drawId(); } })
+      getPhoto(want, mineCred)
+        .then((im) => { if (!im) return; if (idCur && idCur.code === want) { idCur.photo = im; idMsg(""); drawId(); } })
         .catch(() => {})
         .finally(() => { if (idCur && idCur.code === want && !idCur.photo) idMsg(t("mineNoPhoto")); });
     }
@@ -1126,7 +1143,7 @@
     try {
       const r = await post(Object.assign({ action: "myplayers" }, cred));
       if (!r || !r.ok) throw new Error((r && r.error) || "srv");
-      mineCred = cred; minePlayers = r.players || []; mineCoach = r.coach || null; mineToken = r.token || ""; renderMine();
+      mineCred = cred; minePlayers = r.players || []; mineCoach = r.coach || null; mineToken = r.token || ""; renderMine(); prefetchPhotos(minePlayers, cred);
       $("#mineForm").hidden = true; mineBtn.style.display = "none"; mineList.hidden = false; $("#mineAdd").hidden = false; $("#mineSearchBox").hidden = !SUP_OPEN || minePlayers.length < 2;
     } catch (err) { mineMsg(err instanceof TypeError || err.name === "AbortError" ? t("eNet") : mineErrText(err.message)); }
     mineBusy = false; mineBtn.disabled = false; mineBtn.textContent = t("mineShow");
@@ -1184,7 +1201,7 @@
     if (ed.photoSrc) loadImg(ed.photoSrc).then(done, () => done(null));
     else if (ed.mode === "coach" && ed.p && ed.p.hasPhoto && API) {
       vfCardMsg.textContent = t("mineLoadPhoto"); vfCardMsg.hidden = false;
-      post(Object.assign({ action: "playerphoto", player: ed.code }, vCoach.cred), 60000).then((r) => (r && r.ok ? loadImg(r.photo) : null)).then(done, () => done(null));
+      getPhoto(ed.code, vCoach.cred).then(done, () => done(null));
     }
   }
   function openEditor(ed) {
@@ -1282,7 +1299,7 @@
     try {
       const r = await post(Object.assign({ action: "myplayers" }, cred));
       if (!r || !r.ok) throw new Error((r && r.error) || "srv");
-      vCoach = { cred, players: r.players || [] }; vNote = ""; showList();
+      vCoach = { cred, players: r.players || [] }; vNote = ""; showList(); prefetchPhotos(vCoach.players, cred);
     } catch (err) { vcErr(err instanceof TypeError || err.name === "AbortError" ? t("eNet") : mineErrText(err.message)); }
     vfBusy = false; b.disabled = false; b.textContent = t("vcBtn");
   });
