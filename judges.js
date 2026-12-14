@@ -360,7 +360,7 @@
   }
 
   /* ---------- رسم البطاقة وتصديرها ---------- */
-  const load = src => new Promise((res, rej) => { const i = new Image(); try { if (/^(https?:)?\/\//.test(src) && new URL(src, location.href).origin !== location.origin) i.crossOrigin = "anonymous"; } catch (_) {} i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const load = src => new Promise((res, rej) => { const i = new Image(); try { if (/^(https?:)?\/\//.test(src) && new URL(src, location.href).origin !== location.origin) i.crossOrigin = "anonymous"; } catch (_) {} i.onload = () => res(i); i.onerror = () => { if (!i.crossOrigin) return rej(new Error("load failed: " + src)); const j = new Image(); j.onload = () => res(j); j.onerror = () => rej(new Error("load failed: " + src)); j.src = src; }; i.src = src; });
   function fitText(ctx, text, maxW, size, weight) {
     let s = size; ctx.font = `${weight} ${s}px Cairo, sans-serif`;
     while (ctx.measureText(text).width > maxW && s > 14) { s -= 2; ctx.font = `${weight} ${s}px Cairo, sans-serif`; }
@@ -404,10 +404,11 @@
     const out = document.createElement("canvas"); out.width = W; out.height = H;
     const o = out.getContext("2d"); o.fillStyle = bgColor; o.fillRect(0, 0, W, H); o.drawImage(cv, 0, 0); return out;
   }
-  async function drawCard(it, bgColor) { return finish(await drawCardRaw(it), bgColor, it.chief); }
+  async function drawCard(it, bgColor, lang) { return finish(await drawCardRaw(it, lang), bgColor, it.chief); }
   async function drawBack(it, bgColor) { return finish(await drawBackRaw(it), bgColor, it.chief); }
-  async function drawCardRaw(it) {
-    const S = 2, W = 978 * S, H = 1355 * S, p = it.p;
+  async function drawCardRaw(it, lang) {
+    const S = 2, W = 978 * S, H = 1355 * S, p = it.p, en = lang === "en";
+    const cardName = en ? (p.nameEn || p.name) : (p.name || p.nameEn);
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
     try { await document.fonts.load("800 40px Cairo"); await document.fonts.load("700 40px Cairo"); } catch (e) { /* الخط الافتراضي */ }
@@ -426,17 +427,18 @@
         const dw = ph.width * k, dh = ph.height * k;
         const dx = wx + (ww - dw) / 2, dy = contain ? wy + (wh - dh) * .45 : wy + (wh - dh) * .2;
         ctx.drawImage(ph, dx, dy, dw, dh);
-      } catch (e) { /* بدون صورة */ }
+      } catch (e) { console.warn("judge photo failed:", p.photo, e); }
     }
     ctx.restore();
-    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "rtl";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = en ? "ltr" : "rtl";
     // الاسم على الشريط الذهبي
     const nx = W * (.14 + .72 / 2), ny = H * (.759 + .086 / 2), nw = W * .70;
-    fitText(ctx, nm(p), nw, 74 * S * .8, 800);
+    fitText(ctx, cardName, nw, 74 * S * .8, 800);
     ctx.fillStyle = "#2a1700"; ctx.shadowColor = "rgba(255,255,255,.65)"; ctx.shadowOffsetY = 1 * S; ctx.shadowBlur = 0;
-    ctx.fillText(nm(p), nx, ny); ctx.shadowColor = "transparent";
+    ctx.fillText(cardName, nx, ny); ctx.shadowColor = "transparent";
     // الكود
     const code = codeOf(p);
+    ctx.direction = "ltr";
     fitText(ctx, code, W * .44, 36 * S * .8, 700);
     ctx.fillStyle = "#fff4bd"; ctx.fillText(code, W * .5, H * (.876 + .048 / 2));
     glintFx(ctx, W, H, true);
@@ -582,6 +584,29 @@
       lg.addColorStop(0, "rgba(255,214,90,1)"); lg.addColorStop(1, "rgba(244,203,85,0)"); ctx.fillStyle = lg; ctx.fillRect(Math.min(x0, x1), ty - 1.8 * S, Math.abs(x1 - x0), 3.6 * S);
       diamond(cx + d * (tw / 2 + 20 * S), ty, 4.5 * S);
     }
+    // 7) الصف السفلي: علم الدولة + QR لصفحة الحكام + الكود
+    ctx.save();
+    ctx.direction = "ltr"; if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    ctx.shadowColor = "transparent"; ctx.globalAlpha = 1; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const ry = 1236 * S, qs = 156 * S;
+    try {
+      const qr = await load("assets/judges/judges-qr.png");
+      ctx.fillStyle = "#ffffff"; ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(cx - qs / 2 - 8 * S, ry - qs / 2 - 8 * S, qs + 16 * S, qs + 16 * S, 14 * S); else ctx.rect(cx - qs / 2 - 8 * S, ry - qs / 2 - 8 * S, qs + 16 * S, qs + 16 * S);
+      ctx.fill(); ctx.imageSmoothingEnabled = false; ctx.drawImage(qr, cx - qs / 2, ry - qs / 2, qs, qs); ctx.imageSmoothingEnabled = true;
+    } catch (e) { console.warn("judge QR failed:", e); }
+    const fk = String(p.country || "").toLowerCase();
+    if (fk) {
+      try {
+        const fl = await load(`assets/flags/${fk}.webp`), fh = 84 * S, fw = Math.min(fl.width / fl.height * fh, 190 * S), fx = 245 * S;
+        ctx.drawImage(fl, fx - fw / 2, ry - fh / 2, fw, fh);
+        ctx.lineWidth = 2 * S; ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.strokeRect(fx - fw / 2, ry - fh / 2, fw, fh);
+      } catch (e) { console.warn("judge flag failed:", fk, e); }
+    }
+    const bc = codeOf(p);
+    fitText(ctx, bc, 250 * S, 32 * S * .8, 700);
+    ctx.fillStyle = "#fff4bd"; ctx.fillText(bc, 733 * S, ry);
+    ctx.restore();
     glintFx(ctx, W, H, false);
     return cv;
   }
@@ -613,16 +638,18 @@
     btns.forEach(b => b.disabled = true);
     try {
       const name = fname(it);
-      if (fmt === "png") {                                  // صورتان: الوجه ثم الظهر
-        save(await blobOf(await drawCard(it), "image/png"), name + "-front.png"); await wait(450);
+      if (fmt === "png") {                                  // 3 صور: وجه عربي + وجه إنجليزي + الظهر
+        save(await blobOf(await drawCard(it, undefined, "ar"), "image/png"), name + "-front-ar.png"); await wait(450);
+        save(await blobOf(await drawCard(it, undefined, "en"), "image/png"), name + "-front-en.png"); await wait(450);
         save(await blobOf(await drawBack(it), "image/png"), name + "-back.png");
       } else {
-        const front = await drawCard(it, "#02060f"), back = await drawBack(it, "#02060f");
+        const frontAr = await drawCard(it, "#02060f", "ar"), frontEn = await drawCard(it, "#02060f", "en"), back = await drawBack(it, "#02060f");
         if (fmt === "jpg") {
-          save(await blobOf(front, "image/jpeg", .95), name + "-front.jpg"); await wait(450);
+          save(await blobOf(frontAr, "image/jpeg", .95), name + "-front-ar.jpg"); await wait(450);
+          save(await blobOf(frontEn, "image/jpeg", .95), name + "-front-en.jpg"); await wait(450);
           save(await blobOf(back, "image/jpeg", .95), name + "-back.jpg");
         } else {
-          const pages = [front, back].map(cv => {
+          const pages = [frontAr, frontEn, back].map(cv => {
             const bin = atob(cv.toDataURL("image/jpeg", .95).split(",")[1]), u = new Uint8Array(bin.length);
             for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
             return { bytes: u, w: cv.width, h: cv.height };
