@@ -513,100 +513,44 @@
       ctx.strokeStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.stroke(); ctx.restore();
       ctx.lineWidth = 1.5 * S; ctx.strokeStyle = "rgba(244,203,85,.5)"; ctx.beginPath(); ctx.arc(x, y, r + 13 * S, 0, 6.283); ctx.stroke();
     };
-    // لوحة زجاجية داكنة بإطار ذهبي مزدوج: تفصل المحتوى عن زحمة الخلفية
-    const px = 118 * S, py = 128 * S, pw = 742 * S, ph = 990 * S;
-    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 40 * S; rr(px, py, pw, ph, 44 * S);
-    const pg = ctx.createLinearGradient(0, py, 0, py + ph); pg.addColorStop(0, "rgba(6,22,70,.62)"); pg.addColorStop(.5, "rgba(3,12,44,.74)"); pg.addColorStop(1, "rgba(2,8,30,.8)"); ctx.fillStyle = pg; ctx.fill(); ctx.restore();
-    ctx.save(); ctx.shadowColor = "rgba(255,200,70,.85)"; ctx.shadowBlur = 30 * S; rr(px, py, pw, ph, 44 * S); ctx.lineWidth = 4.5 * S; ctx.strokeStyle = goldH(px, px + pw); ctx.stroke(); ctx.restore();
-    rr(px + 14 * S, py + 14 * S, pw - 28 * S, ph - 28 * S, 32 * S); ctx.lineWidth = 1.6 * S; ctx.strokeStyle = "rgba(244,203,85,.55)"; ctx.stroke();
-    [[px, py], [px + pw, py], [px, py + ph], [px + pw, py + ph]].forEach(([x, y]) => diamond(x, y, 7 * S));
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "rtl";
-    // 1) لوجو البطولة في حلقة
-    if (champ) { ctx.save(); ctx.beginPath(); ctx.arc(cx, 271 * S, 86 * S, 0, 6.283); ctx.clip(); ctx.drawImage(champ, cx - 86 * S, 185 * S, 172 * S, 172 * S); ctx.restore(); }
-    ring(cx, 271 * S, 92 * S);
-    // 2) اسم البطولة + فاصل
-    const title = "بطولة أساسيات البارا تايكوندو 2026";
-    try { await document.fonts.load('700 40px "Reem Kufi"'); } catch (e) { /* خط افتراضي */ }
-    if ("wordSpacing" in ctx) ctx.wordSpacing = `${12 * S}px`;
-    let tsz = 50 * S; const tf = s => `700 ${s}px "Reem Kufi", Cairo, sans-serif`;
-    ctx.font = tf(tsz); while (ctx.measureText(title).width > pw * .86 && tsz > 24 * S) { tsz -= 2; ctx.font = tf(tsz); }
-    const tgd = ctx.createLinearGradient(0, 404 * S, 0, 452 * S); tgd.addColorStop(0, "#fff0a8"); tgd.addColorStop(.42, "#ffcf3f"); tgd.addColorStop(.7, "#e29a12"); tgd.addColorStop(1, "#ffd96a");
-    ctx.save(); ctx.lineJoin = "round"; ctx.lineWidth = 7 * S; ctx.strokeStyle = "rgba(35,16,0,.95)"; ctx.strokeText(title, cx, 428 * S);
-    ctx.shadowColor = "rgba(255,190,60,.55)"; ctx.shadowBlur = 16 * S; ctx.fillStyle = tgd; ctx.fillText(title, cx, 428 * S); ctx.restore();
-    if ("wordSpacing" in ctx) ctx.wordSpacing = `${8 * S}px`;
-    divider(490, 250);
-    // 4) الاسم بذهبي لامع
-    fitText(ctx, nm(p), pw * .8, 64 * S, 800);
-    ctx.fillStyle = gold(524 * S, 598 * S); ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 10 * S; ctx.shadowOffsetY = 3 * S; ctx.fillText(nm(p), cx, 562 * S); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    if ("wordSpacing" in ctx) ctx.wordSpacing = "0px";
-    divider(634, 250);
-    // 5) لوجو كابتن تايكوندو: أشعة ذهبية + توهج + أغصان غار + حلقة
-    const my = 898 * S, mr = 125 * S;
-    ctx.save(); rr(px + 16 * S, py + 16 * S, pw - 32 * S, ph - 32 * S, 30 * S); ctx.clip();
-    for (let i = 0; i < 28; i++) {                                         // أشعة تخرج من اللوجو
-      const a0 = i / 28 * 6.283, a1 = a0 + .085, R = 340 * S, rg2 = ctx.createRadialGradient(cx, my, mr, cx, my, R);
-      rg2.addColorStop(0, "rgba(255,206,70,.55)"); rg2.addColorStop(.6, "rgba(255,190,50,.16)"); rg2.addColorStop(1, "rgba(255,190,50,0)");
-      ctx.fillStyle = rg2; ctx.beginPath(); ctx.moveTo(cx, my); ctx.lineTo(cx + Math.cos(a0) * R, my + Math.sin(a0) * R); ctx.lineTo(cx + Math.cos(a1) * R, my + Math.sin(a1) * R); ctx.closePath(); ctx.fill();
-    }
-    const gl = ctx.createRadialGradient(cx, my, mr * .8, cx, my, mr * 2.1); gl.addColorStop(0, "rgba(255,236,170,.95)"); gl.addColorStop(.42, "rgba(255,206,80,.38)"); gl.addColorStop(1, "rgba(244,203,85,0)");
-    ctx.fillStyle = gl; ctx.fillRect(px, my - mr * 2.2, pw, mr * 4.4);
-    ctx.restore();
-    const leaf = (x, y, ang, len) => {                                     // ورقة غار ذهبية
-      ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(0, 0);
-      ctx.bezierCurveTo(len * .3, -len * .34, len * .78, -len * .3, len, 0); ctx.bezierCurveTo(len * .78, len * .3, len * .3, len * .34, 0, 0); ctx.closePath();
-      const lg = ctx.createLinearGradient(0, -len * .3, 0, len * .3); lg.addColorStop(0, "#fff6c9"); lg.addColorStop(.5, "#f4cb55"); lg.addColorStop(1, "#a06a0b");
-      ctx.fillStyle = lg; ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 5 * S; ctx.fill(); ctx.lineWidth = 1.2 * S; ctx.strokeStyle = "rgba(90,55,5,.9)"; ctx.stroke(); ctx.restore();
-    };
-    for (const s of [-1, 1]) for (let i = 0; i < 8; i++) {                 // غصنا غار متناظران حوالين الحلقة
-      const phi = .62 + i * .27, R = mr + 36 * S;
-      const x = cx + s * R * Math.sin(phi), y = my + R * Math.cos(phi);
-      const tang = Math.atan2(-R * Math.sin(phi), s * R * Math.cos(phi));    // اتجاه المماس لفوق
-      leaf(x, y, tang + s * .62, 46 * S - i * 1.2 * S);
-      leaf(x, y, tang - s * .55, 34 * S - i * .9 * S);
-    }
-    if (cap) {
-      ctx.save(); ctx.beginPath(); ctx.arc(cx, my, mr, 0, 6.283); ctx.clip(); ctx.drawImage(cap, cx - mr, my - mr, mr * 2, mr * 2);
-      ctx.globalCompositeOperation = "screen";                                 // يرفع الأسود لأزرق ملكي مضيء فيبان اللوجو منوّر
-      const lift = ctx.createRadialGradient(cx, my - mr * .3, 0, cx, my, mr); lift.addColorStop(0, "rgba(70,120,255,.55)"); lift.addColorStop(1, "rgba(20,50,170,.28)");
-      ctx.fillStyle = lift; ctx.fillRect(cx - mr, my - mr, mr * 2, mr * 2); ctx.restore();
-    }
-    ring(cx, my, mr + 7 * S); ring(cx, my, mr + 7 * S);
-    // 6) اسم كابتن تايكوندو: أكبر وأوضح، بحد غامق وتدرّج ذهبي ولمعة وخطين بماسة
-    const ty = 696 * S;
-    ctx.direction = "ltr"; ctx.font = `900 ${46 * S}px Cairo, sans-serif`; if ("letterSpacing" in ctx) ctx.letterSpacing = `${6 * S}px`;
-    const txt = "CAPTAIN TAEKWONDO", tw = ctx.measureText(txt).width;
-    const tg = ctx.createLinearGradient(0, ty - 26 * S, 0, ty + 26 * S); tg.addColorStop(0, "#fffbe0"); tg.addColorStop(.38, "#ffd75e"); tg.addColorStop(.62, "#e0a020"); tg.addColorStop(1, "#ffe9a0");
-    ctx.save(); ctx.lineJoin = "round"; ctx.lineWidth = 6 * S; ctx.strokeStyle = "rgba(40,20,0,.95)"; ctx.strokeText(txt, cx + 3 * S, ty);
-    ctx.shadowColor = "rgba(255,200,70,.7)"; ctx.shadowBlur = 14 * S; ctx.fillStyle = tg; ctx.fillText(txt, cx + 3 * S, ty); ctx.restore();
-    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-    for (const d of [-1, 1]) {
-      const x0 = cx + d * (tw / 2 + 30 * S), x1 = cx + d * (tw / 2 + 120 * S), lg = ctx.createLinearGradient(x0, 0, x1, 0);
-      lg.addColorStop(0, "rgba(255,214,90,1)"); lg.addColorStop(1, "rgba(244,203,85,0)"); ctx.fillStyle = lg; ctx.fillRect(Math.min(x0, x1), ty - 1.8 * S, Math.abs(x1 - x0), 3.6 * S);
-      diamond(cx + d * (tw / 2 + 20 * S), ty, 4.5 * S);
-    }
-    // 7) الصف السفلي: علم الدولة + QR لصفحة الحكام + الكود
-    ctx.save();
-    ctx.direction = "ltr"; if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-    ctx.shadowColor = "transparent"; ctx.globalAlpha = 1; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    const ry = 1236 * S, qs = 156 * S;
+    // 1) لوجو كابتن تايكوندو فوق في حلقة
+    const ly = 205 * S, lr = 100 * S;
+    if (cap) { ctx.save(); ctx.beginPath(); ctx.arc(cx, ly, lr, 0, 6.283); ctx.clip(); ctx.drawImage(cap, cx - lr, ly - lr, lr * 2, lr * 2); ctx.restore(); }
+    ring(cx, ly, lr + 6 * S);
+    // 2) QR كبير في إطار ذهبي وفي نصه لوجو
+    const qy = 590 * S, qs = 400 * S, fr = 26 * S;
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 30 * S; rr(cx - qs / 2 - fr, qy - qs / 2 - fr, qs + fr * 2, qs + fr * 2, 36 * S); ctx.fillStyle = goldH(cx - qs / 2, cx + qs / 2); ctx.fill(); ctx.restore();
+    rr(cx - qs / 2 - 8 * S, qy - qs / 2 - 8 * S, qs + 16 * S, qs + 16 * S, 22 * S); ctx.fillStyle = "#ffffff"; ctx.fill();
     try {
       const qr = await load("assets/judges/judges-qr.png");
-      ctx.fillStyle = "#ffffff"; ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(cx - qs / 2 - 8 * S, ry - qs / 2 - 8 * S, qs + 16 * S, qs + 16 * S, 14 * S); else ctx.rect(cx - qs / 2 - 8 * S, ry - qs / 2 - 8 * S, qs + 16 * S, qs + 16 * S);
-      ctx.fill(); ctx.imageSmoothingEnabled = false; ctx.drawImage(qr, cx - qs / 2, ry - qs / 2, qs, qs); ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingEnabled = false; ctx.drawImage(qr, cx - qs / 2, qy - qs / 2, qs, qs); ctx.imageSmoothingEnabled = true;
+      const ls = 74 * S, lg = champ || cap;
+      if (lg) {
+        ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(cx, qy, ls / 2 + 7 * S, 0, 6.283); ctx.fill();
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, qy, ls / 2, 0, 6.283); ctx.clip(); ctx.drawImage(lg, cx - ls / 2, qy - ls / 2, ls, ls); ctx.restore();
+      }
     } catch (e) { console.warn("judge QR failed:", e); }
-    const fk = String(p.country || "").toLowerCase();
-    if (fk) {
-      try {
-        const fl = await load(`assets/flags/${fk}.webp`), fh = 84 * S, fw = Math.min(fl.width / fl.height * fh, 190 * S), fx = 245 * S;
-        ctx.drawImage(fl, fx - fw / 2, ry - fh / 2, fw, fh);
-        ctx.lineWidth = 2 * S; ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.strokeRect(fx - fw / 2, ry - fh / 2, fw, fh);
-      } catch (e) { console.warn("judge flag failed:", fk, e); }
-    }
-    const bc = codeOf(p);
-    fitText(ctx, bc, 250 * S, 32 * S * .8, 700);
-    ctx.fillStyle = "#fff4bd"; ctx.fillText(bc, 733 * S, ry);
-    ctx.restore();
+    // 3) لوحة اسم ذهبية: الاسم + المسمى بالعربي والإنجليزي
+    const chief = it.chief || p.role === "chief";
+    const nx = 120 * S, ny = 868 * S, nw = W - nx * 2, nh = 262 * S;
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 24 * S; rr(nx, ny, nw, nh, 40 * S);
+    const ng = ctx.createLinearGradient(0, ny, 0, ny + nh); ng.addColorStop(0, "#fff0a8"); ng.addColorStop(.45, "#f0bd3c"); ng.addColorStop(1, "#b97a10"); ctx.fillStyle = ng; ctx.fill(); ctx.restore();
+    rr(nx + 10 * S, ny + 10 * S, nw - 20 * S, nh - 20 * S, 30 * S); ctx.lineWidth = 2 * S; ctx.strokeStyle = "rgba(90,50,0,.55)"; ctx.stroke();
+    if ("wordSpacing" in ctx) ctx.wordSpacing = `${8 * S}px`;
+    fitText(ctx, nm(p), nw * .86, 70 * S, 800);
+    ctx.fillStyle = "#2a1500"; ctx.fillText(nm(p), cx, ny + 78 * S);
+    if ("wordSpacing" in ctx) ctx.wordSpacing = "0px";
+    ctx.fillStyle = "rgba(90,50,0,.5)"; ctx.fillRect(cx - 200 * S, ny + 128 * S, 400 * S, 2 * S);
+    ctx.fillStyle = "#3a1d00"; ctx.font = `800 ${44 * S}px Cairo, sans-serif`; ctx.fillText(chief ? "رئيس الحكام" : "حكم", cx, ny + 172 * S);
+    ctx.direction = "ltr"; ctx.font = `700 ${34 * S}px Cairo, sans-serif`; ctx.fillText(chief ? "Chairman Referees" : "Referee", cx, ny + 222 * S);
+    // 4) الكود في كبسولة
+    ctx.direction = "ltr"; if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    const cy = 1236 * S, cw = 500 * S, ch = 84 * S, bc = codeOf(p);
+    ctx.save(); rr(cx - cw / 2, cy - ch / 2, cw, ch, ch / 2); ctx.fillStyle = "rgba(3,12,44,.82)"; ctx.fill();
+    ctx.lineWidth = 3.5 * S; ctx.strokeStyle = goldH(cx - cw / 2, cx + cw / 2); ctx.stroke(); ctx.restore();
+    fitText(ctx, bc, cw * .8, 40 * S, 800);
+    ctx.fillStyle = "#fff4bd"; ctx.fillText(bc, cx, cy);
     glintFx(ctx, W, H, false);
     return cv;
   }
