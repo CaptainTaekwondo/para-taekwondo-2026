@@ -63,7 +63,7 @@
         <div class="g3 bf"><span class="bfm"><img src="assets/judges/captain-medal.webp?v=2" alt="" width="30" height="30"></span><div class="bfr"><span>Captain Taekwondo</span></div></div>
       </div><i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✦</i><i class="sp s4">✦</i><i class="sp s5">✦</i></div>` : "";
     return `<article class="jc tpl ${cls || ""}${live ? " flippable" : ""}" data-k="${k}"${live ? ' tabindex="0" role="button" aria-label="اضغط لقلب البطاقة"' : ""}>` +
-      `<div class="flip">${front}${back}</div><div class="role">${esc(p.role || "حكم")}</div>${flagOf(p)}</article>`;
+      `<div class="flip">${front}${back}</div>${flagOf(p)}<div class="role">${esc(p.role || "حكم")}</div></article>`;
   }
 
   function card(p, cls) {
