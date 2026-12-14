@@ -284,7 +284,7 @@
       if (Object.values(raw).every((v) => txt(v) === "")) continue;
       if (r >= FIRST + MAXROWS) throw new Error("tooMany");
       const row = newRow(r);
-      row.nameAr = txt(raw.nameAr); row.nameEn = txt(raw.nameEn); row.gender = genderOf(raw.gender); row.birth = dateStr(raw.birth); row.belt = beltOf(raw.belt);
+      row.nameAr = txt(raw.nameAr); row.nameEn = txt(raw.nameEn); if (!row.nameEn && row.nameAr && window.ar2en) row.nameEn = row._autoEn = window.ar2en(row.nameAr); row.gender = genderOf(raw.gender); row.birth = dateStr(raw.birth); row.belt = beltOf(raw.belt);
       row.para = meta.type === "para" ? paraOf(raw.para) : ""; row.guardian = txt(raw.guardian);
       row.dial = dialOf(raw.dial); row.dialRaw = row.dial ? "" : txt(raw.dial); row.phoneRaw = dig(txt(raw.phone)).replace(/[\s\-().]/g, "");
       row.club = meta.clubs > 1 ? clubOf(raw.club, clubs) : clubs.length ? 0 : -1;
@@ -370,7 +370,9 @@
         else if (c.k === "dial") inp = sel(dialList().map((d) => [d.code, "+" + d.code + " — " + (X.lang === "en" ? d.en : d.ar)]), r.dial);
         else if (c.k === "club") inp = sel(clubs.map((cl, i) => [String(i), cl[L2 === 1 ? "ar" : "en"] || cl.ar || cl.en]), r.club >= 0 ? String(r.club) : "");
         else { inp = el("input", ""); inp.type = c.k === "birth" ? "date" : c.k === "phone" ? "tel" : "text"; inp.value = (c.k === "phone" ? r.phoneRaw : r[c.k]) || ""; inp.maxLength = 60; if (c.k === "phone") inp.dir = "ltr"; if (c.k === "birth") { inp.min = "1940-01-01"; inp.dir = "ltr"; } if (c.k === "nameAr") inp.dir = "rtl"; if (c.k === "nameEn") inp.dir = "ltr"; }
-        inp.dataset.f = c.k; if (c.k === "gender") inp.dataset.g = r.gender || ""; if (c.k === "belt") inp.dataset.b = r.belt || ""; inp.addEventListener("input", () => { if (c.k === "gender") inp.dataset.g = inp.value; if (c.k === "belt") inp.dataset.b = inp.value; if (c.k === "phone") r.phoneRaw = inp.value.replace(/[\s\-().]/g, ""); else r[c.k] = c.k === "club" ? (inp.value === "" ? -1 : +inp.value) : inp.value.trim(); if (c.k === "birth" || c.k === "club" || c.k === "gender" || c.k === "belt" || c.k === "para") { /* القوائم */ } refresh(); });
+        inp.dataset.f = c.k; if (c.k === "gender") inp.dataset.g = r.gender || ""; if (c.k === "belt") inp.dataset.b = r.belt || ""; inp.addEventListener("input", () => { if (c.k === "gender") inp.dataset.g = inp.value; if (c.k === "belt") inp.dataset.b = inp.value; if (c.k === "phone") r.phoneRaw = inp.value.replace(/[\s\-().]/g, ""); else r[c.k] = c.k === "club" ? (inp.value === "" ? -1 : +inp.value) : inp.value.trim(); if (c.k === "birth" || c.k === "club" || c.k === "gender" || c.k === "belt" || c.k === "para") { /* القوائم */ }
+          if (c.k === "nameAr" && window.ar2en && (!r.nameEn || r.nameEn === r._autoEn)) { const v = window.ar2en(inp.value); r.nameEn = r._autoEn = v; const en = tr.querySelector('[data-f="nameEn"]'); if (en) en.value = v; }
+          refresh(); });
         td.appendChild(inp); return td;
       };
       tr.append(el("td", "bk-n", String(r.n - FIRST + 1)), el("td", "bk-st", ""), el("td", "bk-m", ""), el("td", "bk-c", ""));

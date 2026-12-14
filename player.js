@@ -235,6 +235,22 @@
   canvas.width = W; canvas.height = H;
   const INHERIT = ["countryAr", "countryEn", "clubAr", "clubEn"];
 
+  /* الاسم الإنجليزي تلقائيًا من العربي: يُملأ فقط لو فاضي أو لسه بقيمة التحويل التلقائي السابقة (أي تعديل يدوي بيوقفه) */
+  const autoEn = new WeakMap();
+  document.addEventListener("input", (e) => {
+    const a = e.target;
+    if (!a || !window.ar2en) return;
+    let en = null;
+    if (a.id === "f_nameAr") en = F.nameEn;
+    else if (a.dataset && a.dataset.k === "nameAr") { for (let p = a.parentElement; p && !en; p = p.parentElement) en = p.querySelector("[data-k=nameEn]"); }
+    if (!en) return;
+    if (en.value.trim() === "" || en.value === autoEn.get(en)) {
+      const v = window.ar2en(a.value);
+      en.value = v; autoEn.set(en, v);
+      en.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+
   /* ---------- حسابات ---------- */
   function ageOf(birth) {
     if (!birth) return null;
