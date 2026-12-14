@@ -682,3 +682,7 @@ html.fx-low .jbeam{display:none!important}
 
 /* لا تسمية دور تحت البطاقة */
 .jc .role,.jc.chief .role{display:none}
+
+/* العلم أنزل شويه وفي نص المسافة بين الكروت */
+.jc .jflag{margin-top:calc(var(--w)*.09);margin-bottom:calc(var(--w)*.05)}
+.jgrid{row-gap:1.2rem}
