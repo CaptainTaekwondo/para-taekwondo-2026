@@ -360,7 +360,7 @@
   }
 
   /* ---------- رسم البطاقة وتصديرها ---------- */
-  const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const load = src => new Promise((res, rej) => { const i = new Image(); try { if (/^(https?:)?\/\//.test(src) && new URL(src, location.href).origin !== location.origin) i.crossOrigin = "anonymous"; } catch (_) {} i.onload = () => res(i); i.onerror = rej; i.src = src; });
   function fitText(ctx, text, maxW, size, weight) {
     let s = size; ctx.font = `${weight} ${s}px Cairo, sans-serif`;
     while (ctx.measureText(text).width > maxW && s > 14) { s -= 2; ctx.font = `${weight} ${s}px Cairo, sans-serif`; }
@@ -630,7 +630,7 @@
           save(pdfFromJpegs(pages), name + ".pdf");
         }
       }
-    } catch (e) { alert(window.I18N && I18N.lang === "en" ? "Could not create the file. Please try again." : "تعذّر إنشاء الملف، جرّب مرة أخرى."); }
+    } catch (e) { console.error("judge card export failed:", e); alert(window.I18N && I18N.lang === "en" ? "Could not create the file. Please try again." : "تعذّر إنشاء الملف، جرّب مرة أخرى."); }
     finally { setTimeout(() => btns.forEach(b => b.disabled = false), 900); }
   }
 
