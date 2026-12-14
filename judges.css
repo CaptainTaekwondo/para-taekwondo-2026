@@ -185,6 +185,11 @@ html[lang="en"] .jc.tpl .tnm{font-size:calc(var(--w)*.06);font-weight:900;line-h
 .pwbox h2{font-size:1.6rem;margin:0 0 .3rem}
 .pwbox p{margin:0 0 1rem;color:var(--mut)}
 .pwbox input{width:100%;padding:.75rem 1rem;border-radius:12px;border:2px solid rgba(244,203,85,.6);background:rgba(3,10,36,.8);color:#fff;font:600 1.1rem var(--fb);text-align:center;direction:ltr}
+.pwfield{position:relative}
+.pwfield input{padding-inline:2.8rem}
+.pweye{position:absolute;inset-block:0;inset-inline-end:.3rem;width:2.6rem;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--gold2);cursor:pointer;border-radius:10px}
+.pweye:focus-visible{outline:3px solid var(--gold2);outline-offset:-2px}
+.pweye .slash{display:none}.pweye[aria-pressed="true"] .slash{display:inline}
 .pwbox input:focus{outline:3px solid var(--gold2);outline-offset:2px}
 .pwerr{margin-top:.6rem;color:#ff9aa2;font-weight:700}
 .pwact{display:flex;gap:.6rem;justify-content:center;margin-top:1.1rem}

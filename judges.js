@@ -337,7 +337,10 @@
   const unlocked = it => okList().includes(pwOf(it.p));
   const modal = $("#pwModal"), pwIn = $("#pwIn"), pwErr = $("#pwErr");
   let pending = null;                                        // { it, go }
-  function openModal() { pwErr.hidden = true; pwIn.value = ""; modal.hidden = false; setTimeout(() => pwIn.focus(), 30); }
+  const pwEye = $("#pwEye");
+  function showPw(on) { if (!pwEye) return; pwIn.type = on ? "text" : "password"; pwEye.setAttribute("aria-pressed", on ? "true" : "false"); pwEye.setAttribute("aria-label", on ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"); }
+  if (pwEye) pwEye.addEventListener("click", () => { showPw(pwIn.type === "password"); pwIn.focus(); });
+  function openModal() { showPw(false); pwErr.hidden = true; pwIn.value = ""; modal.hidden = false; setTimeout(() => pwIn.focus(), 30); }
   function closeModal() { if (modal) modal.hidden = true; pending = null; }
   if (modal) {
     $("#pwCancel").addEventListener("click", closeModal);
