@@ -679,3 +679,6 @@ html.fx-low .jc.tpl .tcard{animation:jfloat 4s ease-in-out infinite alternate!im
 html.fx-low .jbeam{display:none!important}
 @media(max-width:700px){.jswing{width:min(22vw,150px);height:300px}.jswing.c{width:min(18vw,120px)}}
 }
+
+/* لا تسمية دور تحت البطاقة */
+.jc .role,.jc.chief .role{display:none}
