@@ -422,11 +422,19 @@
     paintWin(ctx, wx, wy, ww, wh, S);
     if (p.photo) {
       try {
-        const ph = await load(p.photo), contain = p.fit === "contain", pad = contain ? ww * .02 : 0;
-        const k = contain ? Math.min((ww - pad * 2) / ph.width, (wh - pad * 2) / ph.height) : Math.max(ww / ph.width, wh / ph.height);
-        const dw = ph.width * k, dh = ph.height * k;
-        const dx = wx + (ww - dw) / 2, dy = contain ? wy + (wh - dh) * .45 : wy + (wh - dh) * .2;
-        ctx.drawImage(ph, dx, dy, dw, dh);
+        const ph = await load(p.photo);
+        if (p.fit === "contain") {
+          // مثل الصفحة: مربع بعرض 96% من النافذة، في النص، مقصوص دايرة (object-fit:cover)
+          const d = ww * .96, cx = wx + ww / 2, cy = wy + wh / 2;
+          const sk = Math.max(d / ph.width, d / ph.height), sw = d / sk, sh = d / sk;
+          ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, d / 2, 0, 6.283); ctx.clip();
+          ctx.drawImage(ph, (ph.width - sw) / 2, (ph.height - sh) / 2, sw, sh, cx - d / 2, cy - d / 2, d, d);
+          ctx.restore();
+        } else {
+          const k = Math.max(ww / ph.width, wh / ph.height);
+          const dw = ph.width * k, dh = ph.height * k;
+          ctx.drawImage(ph, wx + (ww - dw) / 2, wy + (wh - dh) * .2, dw, dh);
+        }
       } catch (e) { console.warn("judge photo failed:", p.photo, e); }
     }
     ctx.restore();
