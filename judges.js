@@ -29,6 +29,7 @@
   const M = src => src ? String(src).replace(/\.webp(\?|$)/, (LITE ? "-lite" : "-md") + ".webp$1") : src;
   /* الاسم حسب لغة الصفحة: الإنجليزي لو موجود، وإلا العربي */
   const nm = p => (window.I18N && I18N.lang === "en" && p.nameEn) ? p.nameEn : p.name;
+  const nmC = p => { const r = nm(p).replace(/^\s*(International Referee|الحكم الدولي)\s+/i, "").replace(/\s+(رئيس الحكام|Chairman Referees)\s*$/i, ""); return (window.I18N && I18N.lang === "en") ? I18N.t(r) : r; };
   function flagOf(p) {
     const k = String(p.country || "").toLowerCase(), en = window.I18N && I18N.lang === "en";
     const n = (en && typeof JUDGES_COUNTRIES_EN !== "undefined" && JUDGES_COUNTRIES_EN[k]) || (typeof JUDGES_COUNTRIES !== "undefined" && JUDGES_COUNTRIES[k]);
@@ -45,7 +46,7 @@
       `<i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✦</i><i class="sp s4">✦</i><i class="sp s5">✦</i>` +
       `<div class="tph${p.fit === "contain" ? " contain" : ""}">${inner}<span class="wmt"><i style="--wmt:url('${esc(L(C.watermarkTile || "assets/judges/watermark-tile.webp"))}')"></i></span></div>` +
       (codeOf(p) !== "—" ? `<div class="rcode" style="--pat:${patUrl(codeOf(p)).replace(/"/g, "&quot;")}"></div>` : "") +
-      `<h3 class="tnm">${esc(nm(p))}</h3>` +
+      `<h3 class="tnm${chief ? " hast" : ""}">${chief ? `<span><b class="tt">${window.I18N && I18N.lang === "en" ? "Chairman Referees" : "رئيس الحكام"}</b><em>${esc(nmC(p))}</em></span>` : esc(nm(p))}</h3>` +
       `<div class="tcode"><b class="ltr">${esc(codeOf(p))}</b></div></div>`;
     const back = live ? `<div class="back"${C.judgeCardBack ? ` style="--bk:url('${esc(M(C.judgeCardBack))}')"` : ""}><div class="bin">
         <div class="g1">
@@ -554,12 +555,22 @@
     const ng = ctx.createLinearGradient(0, ny, 0, ny + nh); ng.addColorStop(0, "#fff0a8"); ng.addColorStop(.45, "#f0bd3c"); ng.addColorStop(1, "#b97a10"); ctx.fillStyle = ng; ctx.fill(); ctx.restore();
     rr(nx + 10 * S, ny + 10 * S, nw - 20 * S, nh - 20 * S, 30 * S); ctx.lineWidth = 2 * S; ctx.strokeStyle = "rgba(90,50,0,.55)"; ctx.stroke();
     if ("wordSpacing" in ctx) ctx.wordSpacing = `${8 * S}px`;
-    fitText(ctx, nm(p), nw * .86, 70 * S, 800);
-    ctx.fillStyle = "#2a1500"; ctx.fillText(nm(p), cx, ny + 78 * S);
-    if ("wordSpacing" in ctx) ctx.wordSpacing = "0px";
-    ctx.fillStyle = "rgba(90,50,0,.5)"; ctx.fillRect(cx - 200 * S, ny + 128 * S, 400 * S, 2 * S);
-    ctx.fillStyle = "#3a1d00"; ctx.font = `800 ${44 * S}px Cairo, sans-serif`; ctx.fillText(chief ? "رئيس الحكام" : "حكم", cx, ny + 172 * S);
-    ctx.direction = "ltr"; ctx.font = `700 ${34 * S}px Cairo, sans-serif`; ctx.fillText(chief ? "Chairman Referees" : "Referee", cx, ny + 222 * S);
+    if (chief) {
+      ctx.fillStyle = "#3a1d00"; ctx.font = `800 ${42 * S}px Cairo, sans-serif`; ctx.fillText(en ? "Chairman Referees" : "رئيس الحكام", cx, ny + 62 * S);
+      const nmT = nmC(p); fitText(ctx, nmT, nw * .86, 70 * S, 800);
+      ctx.fillStyle = "#2a1500"; ctx.fillText(nmT, cx, ny + 142 * S);
+      if ("wordSpacing" in ctx) ctx.wordSpacing = "0px";
+      ctx.fillStyle = "rgba(90,50,0,.5)"; ctx.fillRect(cx - 200 * S, ny + 190 * S, 400 * S, 2 * S);
+      ctx.fillStyle = "#3a1d00"; ctx.direction = "ltr"; ctx.font = `700 ${34 * S}px Cairo, sans-serif`; ctx.fillText(en ? "رئيس الحكام" : "Chairman Referees", cx, ny + 232 * S);
+    } else {
+      const nmT = nm(p);
+      fitText(ctx, nmT, nw * .86, 70 * S, 800);
+      ctx.fillStyle = "#2a1500"; ctx.fillText(nmT, cx, ny + 78 * S);
+      if ("wordSpacing" in ctx) ctx.wordSpacing = "0px";
+      ctx.fillStyle = "rgba(90,50,0,.5)"; ctx.fillRect(cx - 200 * S, ny + 128 * S, 400 * S, 2 * S);
+      ctx.fillStyle = "#3a1d00"; ctx.font = `800 ${44 * S}px Cairo, sans-serif`; ctx.fillText("حكم", cx, ny + 172 * S);
+      ctx.direction = "ltr"; ctx.font = `700 ${34 * S}px Cairo, sans-serif`; ctx.fillText("Referee", cx, ny + 222 * S);
+    }
     // 4) الكود في كبسولة
     ctx.direction = "ltr"; if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
     const cy = 1236 * S, cw = 500 * S, ch = 84 * S, bc = codeOf(p);

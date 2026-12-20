@@ -289,6 +289,7 @@
     "الحكام المعتمدون للإشراف على تقييم أداء الأبطال في بطولة أساسيات البارا تايكوندو 2026.": "The accredited referees overseeing the evaluation of the champions' performance in the Para Taekwondo Basics Championship 2026.",
     "اللجنة خاضعة للاعتماد الفني الرسمي، وقد تُضاف أسماء جديدة قبل بدء التحكيم.": "The committee is subject to official technical approval, and new names may be added before judging begins.",
     "الحكم الدولي علي نور": "International Referee Ali Nour",
+    "علي نور": "Ali Nour",
     "الاسم": "Name",
     "الدولة أو الجهة (اختياري)": "Country or organization (optional)",
     "اختر طريقة أو أكثر": "Choose one or more ways",
