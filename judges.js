@@ -609,23 +609,20 @@
     btns.forEach(b => b.disabled = true);
     try {
       const name = fname(it);
-      if (fmt === "png") {                                  // 3 صور: وجه عربي + وجه إنجليزي + الظهر
-        save(await blobOf(await drawCard(it, undefined, "ar"), "image/png"), name + "-front-ar.png"); await wait(450);
-        save(await blobOf(await drawCard(it, undefined, "en"), "image/png"), name + "-front-en.png"); await wait(450);
-        save(await blobOf(await drawBack(it), "image/png"), name + "-back.png");
+      const lg = window.I18N && I18N.lang === "en" ? "en" : "ar";   // لغة الموقع الحالية فقط
+      if (fmt === "png") {
+        save(await blobOf(await drawCard(it, undefined, lg), "image/png"), name + "-front-" + lg + ".png");
       } else {
-        const frontAr = await drawCard(it, "#02060f", "ar"), frontEn = await drawCard(it, "#02060f", "en"), back = await drawBack(it, "#02060f");
+        const front = await drawCard(it, "#02060f", lg);
         if (fmt === "jpg") {
-          save(await blobOf(frontAr, "image/jpeg", .95), name + "-front-ar.jpg"); await wait(450);
-          save(await blobOf(frontEn, "image/jpeg", .95), name + "-front-en.jpg"); await wait(450);
-          save(await blobOf(back, "image/jpeg", .95), name + "-back.jpg");
+          save(await blobOf(front, "image/jpeg", .95), name + "-front-" + lg + ".jpg");
         } else {
-          const pages = [frontAr, frontEn, back].map(cv => {
+          const pages = [front].map(cv => {
             const bin = atob(cv.toDataURL("image/jpeg", .95).split(",")[1]), u = new Uint8Array(bin.length);
             for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
             return { bytes: u, w: cv.width, h: cv.height };
           });
-          save(pdfFromJpegs(pages), name + ".pdf");
+          save(pdfFromJpegs(pages), name + "-" + lg + ".pdf");
         }
       }
     } catch (e) { console.error("judge card export failed:", e); alert(window.I18N && I18N.lang === "en" ? "Could not create the file. Please try again." : "تعذّر إنشاء الملف، جرّب مرة أخرى."); }
