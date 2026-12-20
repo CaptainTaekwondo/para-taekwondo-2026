@@ -106,16 +106,24 @@
     }
     J.referees = all.filter(x => x.role !== "chief").map(map);
   }
+  /* الـAPI بطيء وغير ثابت (2–30 ثانية): نرسم فورًا من آخر نسخة محفوظة، ونكمل الجلب بمهلة طويلة ونحدّث لما يوصل */
   (async () => {
-    const api = (typeof JUDGES_CONFIG !== "undefined" && JUDGES_CONFIG && JUDGES_CONFIG.api) || "";
-    if (api) {
-      try {
-        const ac = new AbortController(), t = setTimeout(() => ac.abort(), 3000);
-        const r = await fetch(api + (api.includes("?") ? "&" : "?") + "action=public", { signal: ac.signal });
-        clearTimeout(t); applyPublic(await r.json());
-      } catch (e) {}
-    }
+    const api = (typeof JUDGES_CONFIG !== "undefined" && JUDGES_CONFIG && JUDGES_CONFIG.api) || "", KEY = "ptj_public_v1";
+    let cached = "";
+    try { cached = localStorage.getItem(KEY) || ""; if (cached) applyPublic(JSON.parse(cached)); } catch (e) { cached = ""; }
     render();
+    if (!api) return;
+    try {
+      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 25000);
+      const r = await fetch(api + (api.includes("?") ? "&" : "?") + "action=public", { signal: ac.signal });
+      clearTimeout(t);
+      const d = await r.json();
+      if (d && d.ok && Array.isArray(d.judges) && d.judges.length) {
+        const s = JSON.stringify(d);
+        try { localStorage.setItem(KEY, s); } catch (e) {}
+        if (s !== cached) { applyPublic(d); render(); }
+      }
+    } catch (e) {}
   })();
 
   /* لوجو البطولة: ضغطة = يلف عموديًا (rotateX) في مكانه ويظهر لوجو Captain Taekwondo، وضغطة تانية ترجّعه. مع تقليل الحركة: تلاشي بدل اللف */
