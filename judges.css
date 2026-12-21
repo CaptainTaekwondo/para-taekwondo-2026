@@ -703,4 +703,7 @@ html[lang="ar"] .jc.tpl .tnm.hast{top:75.4%;height:9.6%;font-size:calc(var(--w)*
 html[lang="ar"] .jc.tpl .tnm.hast span{line-height:1.2;gap:0}
 html[lang="ar"] .jc.tpl .tnm.hast .tt{font-size:1.15em}
 html[lang="ar"] .jc.tpl .tnm.hast em{font-size:1.2em}
+html[lang="ar"] .jc.tpl .tnm.hast{top:75.9%;height:8.6%;font-size:calc(var(--w)*.058);overflow:visible}
+html[lang="ar"] .jc.tpl .tnm.hast span{flex-direction:row-reverse;gap:.3em;white-space:nowrap;line-height:1.1}
+html[lang="ar"] .jc.tpl .tnm.hast .tt,html[lang="ar"] .jc.tpl .tnm.hast em{font-size:1em;font-weight:800}
 .jc.tpl .tnm.hast em{font-style:normal;font-weight:900;font-size:1.3em}
